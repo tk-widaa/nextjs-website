@@ -4,9 +4,83 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useApp } from './context/AppContext';
+import AccessibilityMenu from './components/AccessibilityMenu';
+import InteractiveImage from './components/InteractiveImage';
+
+interface PortfolioProject {
+  id: number;
+  categoryKey: 'mep' | 'industrial' | 'software';
+  categoryLabel: { ar: string; en: string };
+  metricBadge: { ar: string; en: string };
+  title: { ar: string; en: string };
+  description: { ar: string; en: string };
+  tags: string[];
+  serviceValue: string;
+  image: string;
+}
+
+const portfolioProjects: PortfolioProject[] = [
+  {
+    id: 1,
+    categoryKey: 'mep',
+    categoryLabel: { ar: 'أنظمة المباني والتكييف', en: 'MEP & HVAC' },
+    metricBadge: { ar: 'وفر طاقة 28%', en: '28% Energy Saved' },
+    title: { ar: 'تصميم أنظمة التكييف لمجمع تجاري', en: 'HVAC Design for Commercial Complex' },
+    description: {
+      ar: 'حساب الأحمال الحرارية التفصيلية وتوزيع مجاري الهواء لأنظمة الشيلر والباكج وفق معايير ASHRAE لمجمع تجاري متعدد الطوابق.',
+      en: 'Detailed cooling load calculations and duct network layout for chiller and packaged units under ASHRAE standards for a multi-story complex.',
+    },
+    tags: ['ASHRAE', 'HVAC', 'Chillers', 'BIM'],
+    serviceValue: 'تصميم أنظمة MEP',
+    image: '/images/mep/5978737632046943510.jpg',
+  },
+  {
+    id: 2,
+    categoryKey: 'industrial',
+    categoryLabel: { ar: 'خطوط الإنتاج والأتمتة', en: 'Production Automation' },
+    metricBadge: { ar: 'تقليل التوقف 35%', en: '-35% Downtime' },
+    title: { ar: 'تطوير خط إنتاج وتعبئة أوتوماتيكي', en: 'Automated Packaging Line Optimization' },
+    description: {
+      ar: 'إعادة تصميم منظومة النواقل ودمج الحساسات الذكية ولوحات التحكم لتقليل الأعطال ورفع الكفاءة الإنتاجية بنسبة 35%.',
+      en: 'Conveyor architecture redesign with smart sensor and PLC integration, cutting unplanned downtime and boosting throughput by 35%.',
+    },
+    tags: ['Lean', 'PLC / Sensors', 'Takt Time', 'OSHA'],
+    serviceValue: 'خطوط الإنتاج',
+    image: '/images/production_lines/5978737632046943518.jpg',
+  },
+  {
+    id: 3,
+    categoryKey: 'mep',
+    categoryLabel: { ar: 'أنظمة مكافحة الحريق', en: 'Fire Protection' },
+    metricBadge: { ar: 'مطابق لـ NFPA', en: 'NFPA Compliant' },
+    title: { ar: 'شبكة مكافحة الحريق لمستودعات مركزية', en: 'Fire Protection Network for Warehouses' },
+    description: {
+      ar: 'تصميم شبكات الرشاشات الأوتوماتيكية ومحطة مضخات الحريق والحسابات الهيدروليكية الكاملة وفق متطلبات NFPA.',
+      en: 'Full hydraulic calculations, automatic sprinkler grid engineering, and fire pump station design compliant with NFPA codes.',
+    },
+    tags: ['NFPA 13', 'NFPA 20', 'Hydraulics', 'Safety'],
+    serviceValue: 'تصميم أنظمة MEP',
+    image: '/images/mep/5978737632046943511.jpg',
+  },
+  {
+    id: 4,
+    categoryKey: 'software',
+    categoryLabel: { ar: 'تطوير منصات الويب', en: 'Web Engineering' },
+    metricBadge: { ar: 'سرعة فائقة SEO', en: 'High-Speed SEO' },
+    title: { ar: 'منصة رقمية وموقع متكامل للشركات', en: 'Enterprise Corporate Web Platform' },
+    description: {
+      ar: 'تصميم وبرمجة واجهة رقمية ثنائية اللغة سريعة الاستجابة ومتوافقة مع محركات البحث والربط المباشر مع قنوات خدمة العملاء.',
+      en: 'Bilingual, responsive web platform engineered with clean UI/UX, technical SEO architecture, and instant client conversion channels.',
+    },
+    tags: ['Next.js', 'UI/UX', 'SEO', 'Bilingual'],
+    serviceValue: 'تطوير و تصميم مواقع الويب',
+    image: '/images/Profile/Software.jpg',
+  },
+];
 
 export default function Home() {
   const { language, theme, toggleLanguage, toggleTheme, t } = useApp();
+  const isAr = language === 'ar';
 
   // Mobile Menu State
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,17 +90,40 @@ export default function Home() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
+  // Portfolio Filter State
+  const [portfolioFilter, setPortfolioFilter] = useState<'all' | 'mep' | 'industrial' | 'software'>('all');
+
   // Calculators State
   const [hvacArea, setHvacArea] = useState<number | ''>('');
   const [hvacResult, setHvacResult] = useState<number | null>(null);
+  const [hvacError, setHvacError] = useState(false);
 
   const [fireArea, setFireArea] = useState<number | ''>('');
   const [fireResult, setFireResult] = useState<number | null>(null);
+  const [fireError, setFireError] = useState(false);
 
   // Contact Form State
+  const [clientName, setClientName] = useState('');
   const [clientService, setClientService] = useState('');
   const [clientDetails, setClientDetails] = useState('');
   const [sendMethod, setSendMethod] = useState<'whatsapp' | 'gmail'>('whatsapp');
+  const [formFeedback, setFormFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
+
+  useEffect(() => {
+    document.title = isAr
+      ? 'معيار | للحلول الهندسية والبرمجية المتكاملة - miyar'
+      : 'miyar | Integrated Engineering & Software Solutions';
+  }, [isAr]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -59,7 +156,7 @@ export default function Home() {
   // Professional Scroll Reveal Animation
   useEffect(() => {
     const elements = document.querySelectorAll(
-      'main h1, main h2, main h3, main h4, main p, main .btn-primary, main #services .grid > a, main #tools .grid > div, main section img'
+      'main h1, main h2, main h3, main h4, main p, main .btn-primary, main #services .grid > a, main #tools .grid > div'
     );
 
     const observer = new IntersectionObserver(
@@ -99,40 +196,78 @@ export default function Home() {
 
   const calculateHvac = () => {
     if (typeof hvacArea === 'number' && hvacArea > 0) {
+      setHvacError(false);
       setHvacResult(Number((hvacArea / 12).toFixed(1)));
     } else {
       setHvacResult(null);
+      setHvacError(true);
     }
   };
 
   const calculateFireExtinguisher = () => {
     if (typeof fireArea === 'number' && fireArea > 0) {
+      setFireError(false);
       setFireResult(Math.ceil(fireArea / 200));
     } else {
       setFireResult(null);
+      setFireError(true);
+    }
+  };
+
+  const handleRequestSimilarProject = (serviceValue: string, projectTitle: string) => {
+    setClientService(serviceValue);
+    setClientDetails(
+      isAr
+        ? `أود الاستفسار عن مشروع مشابه لـ: ${projectTitle}`
+        : `I would like to inquire about a project similar to: ${projectTitle}`
+    );
+    setFormFeedback(null);
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   const handleSubmitOrder = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const isAr = language === 'ar';
+    if (!clientName.trim() || !clientService.trim() || !clientDetails.trim()) {
+      setFormFeedback({ type: 'error', text: t('orderFormValidationError') });
+      return;
+    }
+
+    setFormFeedback({ type: 'success', text: t('orderFormSuccessNotice') });
+
     const message = isAr
-      ? `السلام عليكم، أود طلب خدمة هندسية:\n\n[نوع الخدمة]: ${clientService || 'غير محدد'}\n[التفاصيل]: ${clientDetails || 'لا توجد تفاصيل إضافية'}`
-      : `Hello, I would like to request an engineering service:\n\n[Service Type]: ${clientService || 'Not specified'}\n[Details]: ${clientDetails || 'No additional details'}`;
+      ? `السلام عليكم، أود طلب خدمة هندسية من مؤسسة معيار:\n\n[اسم العميل]: ${clientName.trim()}\n[نوع الخدمة]: ${clientService}\n[التفاصيل]: ${clientDetails}`
+      : `Hello miyar, I would like to request a service:\n\n[Client Name]: ${clientName.trim()}\n[Service Type]: ${clientService}\n[Details]: ${clientDetails}`;
 
     if (sendMethod === 'whatsapp') {
       const encodedMessage = encodeURIComponent(message);
       window.open(`https://wa.me/249116613320?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
     } else {
-      const subject = encodeURIComponent(isAr ? 'طلب خدمة هندسية جديدة' : 'New Engineering Service Request');
+      const subject = encodeURIComponent(
+        isAr ? `طلب خدمة هندسية جديدة - ${clientName.trim()} | معيار` : `New Service Request - ${clientName.trim()} | miyar`
+      );
       const body = encodeURIComponent(message);
       window.location.href = `mailto:hamzaelzain.eng@gmail.com?subject=${subject}&body=${body}`;
     }
   };
 
+  const filteredPortfolio =
+    portfolioFilter === 'all'
+      ? portfolioProjects
+      : portfolioProjects.filter((p) => p.categoryKey === portfolioFilter);
+
   return (
     <div className="w-full bg-background text-foreground font-sans relative selection:bg-primary/20 transition-colors duration-200">
+      {/* Keyboard Accessibility Skip Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-bold focus:shadow-lg"
+      >
+        {t('skipToContent')}
+      </a>
       {/* Scroll Progress Bar */}
       <div
         className="fixed top-0 left-0 h-1 bg-primary z-60 transition-all duration-150 ease-out"
@@ -204,10 +339,11 @@ export default function Home() {
             </Link>
           </nav>
 
-          {/* Desktop Controls (Language + Theme + CTA) */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Desktop Controls (Language + Theme + Accessibility + CTA) */}
+          <div className="hidden md:flex items-center gap-2.5">
             {/* Language Switcher */}
             <button
+              type="button"
               onClick={toggleLanguage}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-primary dark:hover:border-primary hover:text-primary transition-all cursor-pointer shadow-xs"
               title={language === 'ar' ? 'Switch to English' : 'التحويل إلى العربية'}
@@ -221,6 +357,7 @@ export default function Home() {
 
             {/* Theme Switcher */}
             <button
+              type="button"
               onClick={toggleTheme}
               className="p-2 rounded-lg border border-gray-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 text-gray-700 dark:text-gray-200 hover:border-primary dark:hover:border-primary hover:text-primary transition-all cursor-pointer shadow-xs"
               title={theme === 'light' ? t('switchThemeDark') : t('switchThemeLight')}
@@ -237,6 +374,9 @@ export default function Home() {
               )}
             </button>
 
+            {/* Accessibility Options */}
+            <AccessibilityMenu />
+
             {/* CTA Button */}
             <Link
               href="#contact"
@@ -246,19 +386,21 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Mobile Actions: Language + Theme + Menu Hamburger */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile Actions: Language + Theme + Accessibility + Menu Hamburger */}
+          <div className="flex md:hidden items-center gap-1.5">
             <button
+              type="button"
               onClick={toggleLanguage}
-              className="px-2 py-1 rounded border border-gray-200 dark:border-slate-700 text-xs font-bold text-gray-700 dark:text-gray-200"
+              className="px-2 py-1 rounded border border-gray-200 dark:border-slate-700 text-xs font-bold text-gray-700 dark:text-gray-200 cursor-pointer"
               aria-label="Language"
             >
               {language === 'ar' ? 'EN' : 'عربي'}
             </button>
 
             <button
+              type="button"
               onClick={toggleTheme}
-              className="p-1.5 rounded border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200"
+              className="p-1.5 rounded border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 cursor-pointer"
               aria-label="Theme"
             >
               {theme === 'light' ? (
@@ -272,10 +414,14 @@ export default function Home() {
               )}
             </button>
 
+            <AccessibilityMenu />
+
             <button
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-primary p-2 focus:outline-none active:scale-95 transition-transform"
+              className="text-primary p-2 focus:outline-none active:scale-95 transition-transform cursor-pointer"
               aria-label="Menu"
+              aria-expanded={isMenuOpen}
             >
               <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                 <path d="M4 6H20" className={`transition-all duration-300 origin-center ${isMenuOpen ? "translate-y-[6px] rotate-45" : ""}`} />
@@ -331,7 +477,7 @@ export default function Home() {
         </div>
       </div>
 
-      <main className="pt-24 md:pt-28">
+      <main id="main-content" className="pt-24 md:pt-28">
         {/* Hero Section */}
         <section className="px-6 md:px-10 py-16 md:py-28 border-b border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden relative min-h-[70vh] flex items-center">
           <div className="absolute md:hidden inset-0 z-0 overflow-hidden">
@@ -706,22 +852,32 @@ export default function Home() {
               </p>
               <div className="flex flex-col gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
+                  <label htmlFor="hvac-area-input" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
                     {t('areaLabel')}
                   </label>
                   <input
+                    id="hvac-area-input"
                     type="number"
                     min="1"
                     step="0.1"
                     value={hvacArea}
-                    onChange={(e) => setHvacArea(e.target.value === '' ? '' : Number(e.target.value))}
+                    onChange={(e) => {
+                      setHvacArea(e.target.value === '' ? '' : Number(e.target.value));
+                      if (hvacError) setHvacError(false);
+                    }}
                     placeholder={t('areaPlaceholder')}
                     className="w-full border border-gray-300 dark:border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:outline-none bg-white dark:bg-slate-800 text-gray-900 dark:text-white"
                   />
                 </div>
-                <button onClick={calculateHvac} className="btn-primary w-full mt-2 cursor-pointer">
+                <button type="button" onClick={calculateHvac} className="btn-primary w-full mt-2 cursor-pointer">
                   {t('calcButton')}
                 </button>
+
+                {hvacError && (
+                  <p role="alert" className="text-xs font-bold text-red-600 dark:text-red-400">
+                    {t('calcInvalidInput')}
+                  </p>
+                )}
 
                 {hvacResult !== null && (
                   <div className="mt-5 p-5 bg-blue-50/60 dark:bg-blue-950/40 text-primary rounded-xl border border-primary/20 text-center animate-fade-in">
@@ -748,22 +904,32 @@ export default function Home() {
               </p>
               <div className="flex flex-col gap-4">
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
+                  <label htmlFor="fire-area-input" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
                     {t('fireAreaLabel')}
                   </label>
                   <input
+                    id="fire-area-input"
                     type="number"
                     min="1"
                     step="1"
                     value={fireArea}
-                    onChange={(e) => setFireArea(e.target.value === '' ? '' : Number(e.target.value))}
+                    onChange={(e) => {
+                      setFireArea(e.target.value === '' ? '' : Number(e.target.value));
+                      if (fireError) setFireError(false);
+                    }}
                     placeholder={t('fireAreaPlaceholder')}
                     className="w-full border border-gray-300 dark:border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:outline-none bg-white dark:bg-slate-800 text-gray-900 dark:text-white"
                   />
                 </div>
-                <button onClick={calculateFireExtinguisher} className="btn-primary w-full mt-2 cursor-pointer">
+                <button type="button" onClick={calculateFireExtinguisher} className="btn-primary w-full mt-2 cursor-pointer">
                   {t('calcFireButton')}
                 </button>
+
+                {fireError && (
+                  <p role="alert" className="text-xs font-bold text-red-600 dark:text-red-400">
+                    {t('calcInvalidInput')}
+                  </p>
+                )}
 
                 {fireResult !== null && (
                   <div className="mt-5 p-5 bg-blue-50/60 dark:bg-blue-950/40 text-primary rounded-xl border border-primary/20 text-center animate-fade-in">
@@ -782,72 +948,127 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Portfolio Section */}
+        {/* Professional Track Record / Portfolio Section */}
         <section id="portfolio" className="py-16 md:py-24 bg-gray-50 dark:bg-slate-950 border-t border-gray-100 dark:border-slate-800 px-6 md:px-10">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
+            <div className="text-center mb-12">
               <h2 className="text-xs md:text-sm font-bold text-primary mb-2 uppercase tracking-widest">
                 {t('portfolioTag')}
               </h2>
-              <h3 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white">
+              <h3 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                 {t('portfolioHeading')}
               </h3>
+              <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
+                {t('portfolioSubtitle')}
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Portfolio Item 1 */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-soft border border-gray-200/80 dark:border-slate-800 flex flex-col">
-                <div className="relative h-48 w-full bg-slate-100 dark:bg-slate-800">
-                  <Image
-                    src="/images/mep/5978737632046943510.jpg"
-                    alt={t('portfolioItem1Title')}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
+            {/* Key Impact Metrics Bar */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
+              {[
+                { val: t('portfolioStat1Value'), label: t('portfolioStat1Label') },
+                { val: t('portfolioStat2Value'), label: t('portfolioStat2Label') },
+                { val: t('portfolioStat3Value'), label: t('portfolioStat3Label') },
+                { val: t('portfolioStat4Value'), label: t('portfolioStat4Label') },
+              ].map((stat, i) => (
+                <div
+                  key={i}
+                  className="bg-white dark:bg-slate-900 border border-gray-200/80 dark:border-slate-800 rounded-2xl p-5 text-center shadow-soft"
+                >
+                  <div className="text-3xl md:text-4xl font-black text-primary mb-1">{stat.val}</div>
+                  <div className="text-xs md:text-sm font-semibold text-gray-600 dark:text-gray-400">
+                    {stat.label}
+                  </div>
                 </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <span className="text-xs font-bold text-primary mb-2">MEP & HVAC</span>
-                  <h4 className="text-lg font-bold mb-2 text-gray-900 dark:text-white">{t('portfolioItem1Title')}</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{t('portfolioItem1Desc')}</p>
-                </div>
-              </div>
+              ))}
+            </div>
 
-              {/* Portfolio Item 2 */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-soft border border-gray-200/80 dark:border-slate-800 flex flex-col">
-                <div className="relative h-48 w-full bg-slate-100 dark:bg-slate-800">
-                  <Image
-                    src="/images/production_lines/5978737632046943518.jpg"
-                    alt={t('portfolioItem2Title')}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <span className="text-xs font-bold text-primary mb-2">Production Automation</span>
-                  <h4 className="text-lg font-bold mb-2 text-gray-900 dark:text-white">{t('portfolioItem2Title')}</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{t('portfolioItem2Desc')}</p>
-                </div>
-              </div>
+            {/* Filter Tabs */}
+            <div className="flex flex-wrap justify-center gap-2.5 mb-10">
+              {(
+                [
+                  { key: 'all', label: t('portfolioFilterAll') },
+                  { key: 'mep', label: t('portfolioFilterMep') },
+                  { key: 'industrial', label: t('portfolioFilterIndustrial') },
+                  { key: 'software', label: t('portfolioFilterSoftware') },
+                ] as const
+              ).map((tab) => (
+                <button
+                  type="button"
+                  key={tab.key}
+                  onClick={() => setPortfolioFilter(tab.key)}
+                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition-all cursor-pointer ${
+                    portfolioFilter === tab.key
+                      ? 'bg-primary text-white shadow-md shadow-primary/25'
+                      : 'bg-white dark:bg-slate-900 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-slate-800 hover:border-primary'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
 
-              {/* Portfolio Item 3 */}
-              <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-soft border border-gray-200/80 dark:border-slate-800 flex flex-col">
-                <div className="relative h-48 w-full bg-slate-100 dark:bg-slate-800">
-                  <Image
-                    src="/images/mep/5978737632046943511.jpg"
-                    alt={t('portfolioItem3Title')}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <span className="text-xs font-bold text-primary mb-2">Fire Protection</span>
-                  <h4 className="text-lg font-bold mb-2 text-gray-900 dark:text-white">{t('portfolioItem3Title')}</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{t('portfolioItem3Desc')}</p>
-                </div>
-              </div>
+            {/* Case Study Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {filteredPortfolio.map((project) => (
+                <article
+                  key={project.id}
+                  className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-soft hover:shadow-xl border border-gray-200/80 dark:border-slate-800 transition-all duration-300 flex flex-col group"
+                >
+                  {/* Interactive High-Res Preview Image */}
+                  <div className="relative h-56 md:h-64 w-full bg-slate-100 dark:bg-slate-800 border-b border-gray-100 dark:border-slate-800 overflow-hidden">
+                    <InteractiveImage
+                      src={project.image}
+                      alt={isAr ? project.title.ar : project.title.en}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                    <div className="absolute top-3 start-3 z-20 pointer-events-none px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-sm text-white text-xs font-bold">
+                      {isAr ? project.categoryLabel.ar : project.categoryLabel.en}
+                    </div>
+                    <div className="absolute top-3 end-3 z-20 pointer-events-none px-3 py-1 rounded-full bg-primary text-white text-xs font-bold shadow-sm">
+                      {isAr ? project.metricBadge.ar : project.metricBadge.en}
+                    </div>
+                  </div>
+
+                  {/* Case Study Body */}
+                  <div className="p-6 md:p-7 flex flex-col flex-grow">
+                    <div className="border-primary rtl:border-r-4 rtl:pr-3.5 ltr:border-l-4 ltr:pl-3.5 mb-4">
+                      <h4 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors mb-2">
+                        {isAr ? project.title.ar : project.title.en}
+                      </h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        {isAr ? project.description.ar : project.description.en}
+                      </p>
+                    </div>
+
+                    {/* Technical Standards / Stack Tags */}
+                    <div className="flex flex-wrap gap-2 mb-6 mt-auto pt-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 rounded-md bg-blue-50/70 dark:bg-slate-800 text-primary dark:text-blue-300 text-[11px] font-bold border border-blue-100 dark:border-slate-700"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleRequestSimilarProject(
+                          project.serviceValue,
+                          isAr ? project.title.ar : project.title.en
+                        )
+                      }
+                      className="w-full py-2.5 px-4 rounded-xl border border-primary/30 text-primary font-bold text-xs md:text-sm hover:bg-primary hover:text-white transition-all cursor-pointer flex items-center justify-center gap-2"
+                    >
+                      <span>{t('portfolioRequestSimilar')}</span>
+                      <span>{isAr ? '←' : '→'}</span>
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -899,10 +1120,26 @@ export default function Home() {
             {/* Contact Form */}
             <div className="bg-white/10 dark:bg-white/5 p-8 rounded-2xl backdrop-blur-md border border-white/15">
               <h3 className="text-xl md:text-2xl font-bold mb-6 text-white">{t('orderFormTitle')}</h3>
-              <form onSubmit={handleSubmitOrder} className="flex flex-col gap-4 text-gray-800">
+              <form onSubmit={handleSubmitOrder} noValidate className="flex flex-col gap-4 text-gray-800">
+                <input
+                  type="text"
+                  aria-label={t('clientNamePlaceholder')}
+                  placeholder={t('clientNamePlaceholder')}
+                  value={clientName}
+                  onChange={(e) => {
+                    setClientName(e.target.value);
+                    if (formFeedback) setFormFeedback(null);
+                  }}
+                  className="w-full bg-white dark:bg-slate-800 text-gray-900 dark:text-white border border-gray-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+
                 <select
+                  aria-label={t('selectServicePlaceholder')}
                   value={clientService}
-                  onChange={(e) => setClientService(e.target.value)}
+                  onChange={(e) => {
+                    setClientService(e.target.value);
+                    if (formFeedback) setFormFeedback(null);
+                  }}
                   className="w-full bg-white dark:bg-slate-800 text-gray-900 dark:text-white border border-gray-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="">{t('selectServicePlaceholder')}</option>
@@ -915,10 +1152,14 @@ export default function Home() {
                 </select>
 
                 <textarea
+                  aria-label={t('orderDetailsPlaceholder')}
                   placeholder={t('orderDetailsPlaceholder')}
                   rows={4}
                   value={clientDetails}
-                  onChange={(e) => setClientDetails(e.target.value)}
+                  onChange={(e) => {
+                    setClientDetails(e.target.value);
+                    if (formFeedback) setFormFeedback(null);
+                  }}
                   className="w-full bg-white dark:bg-slate-800 text-gray-900 dark:text-white border border-gray-300 dark:border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
                 />
 
@@ -950,25 +1191,52 @@ export default function Home() {
                   </div>
                 </div>
 
+                {formFeedback && (
+                  <p
+                    role="alert"
+                    className={`text-xs font-bold px-3.5 py-2.5 rounded-lg border ${
+                      formFeedback.type === 'error'
+                        ? 'bg-red-500/15 border-red-400/40 text-red-200'
+                        : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
+                    }`}
+                  >
+                    {formFeedback.text}
+                  </p>
+                )}
+
                 <button type="submit" className="btn-primary mt-2 cursor-pointer justify-center py-3.5 text-base">
                   {t('submitOrderButton')}
                 </button>
+
+                <p className="text-[11px] text-gray-400 text-center mt-1">
+                  {t('formLegalPrefix')}{' '}
+                  <Link href="/terms" className="text-blue-400 hover:underline">
+                    {t('navTerms')}
+                  </Link>{' '}
+                  &amp;{' '}
+                  <Link href="/privacy" className="text-blue-400 hover:underline">
+                    {t('navPrivacy')}
+                  </Link>
+                </p>
               </form>
             </div>
           </div>
 
           <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs md:text-sm text-gray-400">
             <span>&copy; {new Date().getFullYear()} {t('footerRights')}</span>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap justify-center gap-5">
               <Link href="#about" className="hover:text-white transition-colors">{t('navAbout')}</Link>
               <Link href="#services" className="hover:text-white transition-colors">{t('navServices')}</Link>
               <Link href="#contact" className="hover:text-white transition-colors">{t('navContact')}</Link>
+              <Link href="/privacy" className="hover:text-white transition-colors">{t('navPrivacy')}</Link>
+              <Link href="/terms" className="hover:text-white transition-colors">{t('navTerms')}</Link>
             </div>
           </div>
         </section>
 
         {/* Clean Back to Top Floating Button (Clean SVG, No letter n) */}
         <button
+          type="button"
           onClick={scrollToTop}
           className={`fixed bottom-6 end-6 z-40 w-11 h-11 rounded-full bg-primary text-white shadow-lg shadow-primary/30 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer ${
             showBackToTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-8 pointer-events-none'

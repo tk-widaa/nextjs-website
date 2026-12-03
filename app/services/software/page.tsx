@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useApp } from '../../context/AppContext';
+import ServiceNav from '../../components/ServiceNav';
+import SiteFooter from '../../components/SiteFooter';
 
 interface WebsiteService {
   id: number;
@@ -33,7 +35,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/corporate.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة موقع للشركات والمؤسسات من مؤسسة معيار.',
-      en: "Hello, I would like to request corporate website design and development from Mea'yar.",
+      en: 'Hello, I would like to request corporate website design and development from miyar.',
     },
   },
   {
@@ -52,7 +54,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/ecommerce.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة متجر إلكتروني متكامل من مؤسسة معيار.',
-      en: "Hello, I would like to request an e-commerce online store from Mea'yar.",
+      en: 'Hello, I would like to request an e-commerce online store from miyar.',
     },
   },
   {
@@ -71,7 +73,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/portfolio.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة موقع شخصي (بورتفوليو) من مؤسسة معيار.',
-      en: "Hello, I would like to request a personal portfolio website from Mea'yar.",
+      en: 'Hello, I would like to request a personal portfolio website from miyar.',
     },
   },
   {
@@ -90,7 +92,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/education.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة منصة / موقع تعليمي من مؤسسة معيار.',
-      en: "Hello, I would like to request an educational platform/LMS website from Mea'yar.",
+      en: 'Hello, I would like to request an educational platform/LMS website from miyar.',
     },
   },
   {
@@ -109,7 +111,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/restaurant.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة موقع مطعم / كافيه مع قائمة طعام وحجوزات من مؤسسة معيار.',
-      en: "Hello, I would like to request a restaurant/cafe website with menu & bookings from Mea'yar.",
+      en: 'Hello, I would like to request a restaurant/cafe website with menu & bookings from miyar.',
     },
   },
   {
@@ -128,7 +130,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/real-estate.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة موقع عقاري لعرض العقارات وحجز المعاينات من مؤسسة معيار.',
-      en: "Hello, I would like to request a real estate website from Mea'yar.",
+      en: 'Hello, I would like to request a real estate website from miyar.',
     },
   },
   {
@@ -147,7 +149,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/medical.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة موقع طبي / مركز عيادات وحجز مواعيد من مؤسسة معيار.',
-      en: "Hello, I would like to request a medical/clinic website from Mea'yar.",
+      en: 'Hello, I would like to request a medical/clinic website from miyar.',
     },
   },
   {
@@ -166,7 +168,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/travel.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة موقع سياحة وسفر وحجوزات فندقية من مؤسسة معيار.',
-      en: "Hello, I would like to request a travel & tourism website from Mea'yar.",
+      en: 'Hello, I would like to request a travel & tourism website from miyar.',
     },
   },
   {
@@ -185,7 +187,7 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/blog.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة مدونة / موقع إخباري ومحتوى متخصص من مؤسسة معيار.',
-      en: "Hello, I would like to request a blog/news portal website from Mea'yar.",
+      en: 'Hello, I would like to request a blog/news portal website from miyar.',
     },
   },
   {
@@ -204,21 +206,38 @@ const websiteServices: WebsiteService[] = [
     image: '/images/software/landing-page.svg',
     whatsappMessage: {
       ar: 'السلام عليكم، أود طلب تصميم وبرمجة صفحة هبوط تسويقية (Landing Page) لحملة إعلانية من مؤسسة معيار.',
-      en: "Hello, I would like to request a high-converting landing page from Mea'yar.",
+      en: 'Hello, I would like to request a high-converting landing page from miyar.',
     },
   },
 ];
 
 export default function SoftwareServicesPage() {
-  const { language, theme, toggleLanguage, toggleTheme, t } = useApp();
+  const { language } = useApp();
   const isAr = language === 'ar';
 
   useEffect(() => {
-    document.title = isAr ? 'معيار | تطوير وتصميم مواقع الويب' : "Mea'yar | Web Design & Development";
+    document.title = isAr ? 'تطوير وتصميم مواقع الويب | معيار' : 'Web Design & Development | miyar';
   }, [isAr]);
 
   const [selectedKey, setSelectedKey] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [pendingOrder, setPendingOrder] = useState<{
+    title: { ar: string; en: string };
+    msg: { ar: string; en: string };
+  } | null>(null);
+  const [orderClientName, setOrderClientName] = useState<string>('');
+  const [orderNameError, setOrderNameError] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!pendingOrder) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPendingOrder(null);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [pendingOrder]);
 
   const filterTabs = [
     { key: 'all', label: isAr ? 'الكل' : 'All' },
@@ -238,75 +257,40 @@ export default function SoftwareServicesPage() {
     return matchesCategory && matchesSearch;
   });
 
-  const handleOrderClick = (msg: { ar: string; en: string }) => {
-    const text = isAr ? msg.ar : msg.en;
+  const handleOrderClick = (
+    msg: { ar: string; en: string },
+    title: { ar: string; en: string } = { ar: 'موقع مخصص', en: 'Custom Website' }
+  ) => {
+    setOrderNameError(false);
+    setPendingOrder({ title, msg });
+  };
+
+  const handleConfirmWhatsAppOrder = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pendingOrder) return;
+
+    const cleanName = orderClientName.trim();
+    if (!cleanName) {
+      setOrderNameError(true);
+      return;
+    }
+
+    const baseText = isAr ? pendingOrder.msg.ar : pendingOrder.msg.en;
+    const text = isAr
+      ? `${baseText}\n[اسم العميل]: ${cleanName}`
+      : `${baseText}\n[Client Name]: ${cleanName}`;
     const whatsappUrl = `https://wa.me/249116613320?text=${encodeURIComponent(text)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setPendingOrder(null);
+    setOrderClientName('');
   };
 
   return (
     <div className="w-full bg-background text-foreground font-sans min-h-screen flex flex-col selection:bg-primary/20 transition-colors duration-200">
-      {/* Navigation */}
-      <nav className="p-4 md:px-10 border-b border-gray-100 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 sticky top-0 z-50 shadow-xs backdrop-blur-md flex justify-between items-center">
-        <Link href="/" className="flex items-center gap-2.5 text-2xl font-bold text-primary transition-opacity hover:opacity-80">
-          <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 ring-1 ring-primary/20">
-            <Image
-              src="/images/Profile/logo.jpg"
-              alt={t('brandName')}
-              fill
-              sizes="32px"
-              className="object-cover"
-              priority
-            />
-          </div>
-          <span className="font-black">{t('brandName')}</span>
-        </Link>
-
-        <div className="hidden md:flex gap-6 text-sm font-semibold text-gray-700 dark:text-gray-200">
-          <Link href="/" className="hover:text-primary transition-colors">{t('navHome')}</Link>
-          <Link href="/#services" className="hover:text-primary transition-colors">{t('navServices')}</Link>
-          <Link href="/#tools" className="hover:text-primary transition-colors">{t('navTools')}</Link>
-          <Link href="/#contact" className="hover:text-primary transition-colors">{t('navContact')}</Link>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          {/* Language Switch */}
-          <button
-            onClick={toggleLanguage}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-slate-700 text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-primary transition-all cursor-pointer"
-            aria-label="Toggle Language"
-          >
-            <span>{isAr ? 'EN' : 'عربي'}</span>
-          </button>
-
-          {/* Theme Switch */}
-          <button
-            onClick={toggleTheme}
-            className="p-1.5 rounded-lg border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 hover:border-primary transition-all cursor-pointer"
-            aria-label="Toggle Theme"
-          >
-            {theme === 'light' ? (
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-              </svg>
-            ) : (
-              <svg className="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-            )}
-          </button>
-
-          <Link
-            href="/#contact"
-            className="btn-primary text-xs py-2 px-4"
-          >
-            {t('navRequestService')}
-          </Link>
-        </div>
-      </nav>
+      <ServiceNav />
 
       {/* Main Content */}
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow">
         {/* Header Hero Section */}
         <header className="relative bg-gradient-to-b from-blue-50/60 via-white to-gray-50/50 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-950 py-16 md:py-24 px-6 text-center border-b border-gray-100 dark:border-slate-800 overflow-hidden">
           <div className="max-w-4xl mx-auto relative z-10">
@@ -378,11 +362,12 @@ export default function SoftwareServicesPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label={isAr ? 'ابحث عن نوع الموقع' : 'Search website types'}
                 placeholder={isAr ? 'ابحث عن نوع الموقع...' : 'Search website types...'}
-                className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl pr-10 pl-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-gray-900 dark:text-white placeholder-gray-400"
+                className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl ps-10 pe-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-gray-900 dark:text-white placeholder-gray-400"
               />
               <svg
-                className="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-gray-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -396,13 +381,13 @@ export default function SoftwareServicesPage() {
           <div className="flex flex-wrap gap-2 mb-10 pb-2 border-b border-gray-100 dark:border-slate-800">
             {filterTabs.map((tab) => (
               <button
+                type="button"
                 key={tab.key}
                 onClick={() => setSelectedKey(tab.key)}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
-                  selectedKey === tab.key
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${selectedKey === tab.key
                     ? 'bg-primary text-white shadow-md shadow-primary/25'
                     : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 border border-gray-200 dark:border-slate-700'
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>
@@ -417,11 +402,12 @@ export default function SoftwareServicesPage() {
               </svg>
               <p className="text-gray-500 dark:text-gray-400 font-medium">{isAr ? 'لم يتم العثور على نتائج مطابقة لبحثك.' : 'No matching results found.'}</p>
               <button
+                type="button"
                 onClick={() => {
                   setSelectedKey('all');
                   setSearchQuery('');
                 }}
-                className="mt-4 text-primary text-sm font-semibold hover:underline"
+                className="mt-4 text-primary text-sm font-semibold hover:underline cursor-pointer"
               >
                 {isAr ? 'إعادة ضبط الفلاتر' : 'Reset filters'}
               </button>
@@ -433,23 +419,24 @@ export default function SoftwareServicesPage() {
                   key={service.id}
                   className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-soft hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group"
                 >
-                  {/* Card Illustration */}
+                  {/* Card Illustration (Display only - not clickable/downloadable) */}
                   <div className="relative h-52 w-full overflow-hidden bg-slate-50 dark:bg-slate-800/50 border-b border-gray-100 dark:border-slate-800">
                     <Image
                       src={service.image}
                       alt={isAr ? service.title.ar : service.title.en}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-contain p-3 group-hover:scale-105 transition-transform duration-500"
+                      className="object-contain p-3 group-hover:scale-105 transition-transform duration-500 select-none"
                     />
-                    <div className="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm text-xs font-bold text-gray-700 dark:text-gray-200 px-2.5 py-1 rounded-md border border-gray-200 dark:border-slate-700 shadow-xs">
+                    <div className="absolute top-3 end-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm text-xs font-bold text-gray-700 dark:text-gray-200 px-2.5 py-1 rounded-md border border-gray-200 dark:border-slate-700 shadow-xs">
                       {isAr ? service.category.ar : service.category.en}
                     </div>
                   </div>
 
                   {/* Card Content with Blue Right Bar */}
                   <div className="p-6 flex flex-col flex-grow">
-                    <div className="border-r-4 border-primary pr-3 rtl:border-r-4 rtl:pr-3 rtl:border-l-0 ltr:border-l-4 ltr:pl-3 ltr:border-r-0 mb-4">
+                    <div className="border-primary rtl:border-r-4 rtl:pr-3 ltr:border-l-4 ltr:pl-3 mb-4">
                       <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors">
                         {isAr ? service.title.ar : service.title.en}
                       </h3>
@@ -472,7 +459,8 @@ export default function SoftwareServicesPage() {
 
                     {/* Order on WhatsApp Button */}
                     <button
-                      onClick={() => handleOrderClick(service.whatsappMessage)}
+                      type="button"
+                      onClick={() => handleOrderClick(service.whatsappMessage, service.title)}
                       className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md hover:shadow-emerald-600/25 transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer active:scale-98"
                     >
                       <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -501,11 +489,15 @@ export default function SoftwareServicesPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
+                type="button"
                 onClick={() =>
-                  handleOrderClick({
-                    ar: 'السلام عليكم، أرغب في استشارة برمجية لتصميم وتطوير موقع مخصص بمواصفات محددة من مؤسسة معيار.',
-                    en: "Hello, I would like an engineering consultation for a custom web platform from Mea'yar.",
-                  })
+                  handleOrderClick(
+                    {
+                      ar: 'السلام عليكم، أرغب في استشارة برمجية لتصميم وتطوير موقع مخصص بمواصفات محددة من مؤسسة معيار.',
+                      en: 'Hello, I would like an engineering consultation for a custom web platform from miyar.',
+                    },
+                    { ar: 'تصميم موقع مخصص', en: 'Custom Website Consultation' }
+                  )
                 }
                 className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
@@ -527,17 +519,83 @@ export default function SoftwareServicesPage() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="py-8 bg-gray-900 dark:bg-black text-gray-400 text-center text-sm border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>© {new Date().getFullYear()} {t('footerRights')}</p>
-          <div className="flex gap-6 text-xs text-gray-400">
-            <Link href="/" className="hover:text-white transition-colors">{t('navHome')}</Link>
-            <Link href="/#services" className="hover:text-white transition-colors">{t('navServices')}</Link>
-            <Link href="/#contact" className="hover:text-white transition-colors">{t('navContact')}</Link>
+      {/* Client Name Modal before WhatsApp Redirect */}
+      {pendingOrder && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isAr ? 'إدخال اسم العميل للطلب' : 'Enter Client Name'}
+          onClick={() => setPendingOrder(null)}
+          className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl p-6 shadow-2xl"
+          >
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100 dark:border-slate-800">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                {isAr ? 'تأكيد طلب الخدمة' : 'Confirm Service Request'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setPendingOrder(null)}
+                aria-label={isAr ? 'إغلاق' : 'Close'}
+                className="p-1 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <p className="text-xs font-bold text-primary mb-4">
+              {isAr ? pendingOrder.title.ar : pendingOrder.title.en}
+            </p>
+
+            <form onSubmit={handleConfirmWhatsAppOrder} noValidate className="flex flex-col gap-3">
+              <label htmlFor="software-client-name" className="text-sm font-bold text-gray-700 dark:text-gray-300">
+                {isAr ? 'اسم العميل:' : 'Client Name:'}
+              </label>
+              <input
+                id="software-client-name"
+                type="text"
+                autoFocus
+                value={orderClientName}
+                onChange={(e) => {
+                  setOrderClientName(e.target.value);
+                  if (orderNameError) setOrderNameError(false);
+                }}
+                placeholder={isAr ? 'اسم العميل...' : 'Client Name...'}
+                className="w-full bg-white dark:bg-slate-800 text-gray-900 dark:text-white border border-gray-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+
+              {orderNameError && (
+                <p role="alert" className="text-xs font-bold text-red-600 dark:text-red-400">
+                  {isAr ? 'يرجى إدخال الاسم قبل إرسال الطلب.' : 'Please enter your name before sending the request.'}
+                </p>
+              )}
+
+              <div className="flex gap-3 mt-2">
+                <button
+                  type="submit"
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-colors cursor-pointer text-sm"
+                >
+                  {isAr ? 'متابعة إلى واتساب' : 'Continue to WhatsApp'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPendingOrder(null)}
+                  className="px-4 py-3 rounded-xl border border-gray-300 dark:border-slate-700 text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 cursor-pointer"
+                >
+                  {isAr ? 'إلغاء' : 'Cancel'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
-      </footer>
+      )}
+
+      <SiteFooter />
     </div>
   );
 }

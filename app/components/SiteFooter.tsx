@@ -1,0 +1,24 @@
+"use client";
+
+import React from 'react';
+import Link from 'next/link';
+import { useApp } from '../context/AppContext';
+
+export default function SiteFooter() {
+  const { t } = useApp();
+
+  return (
+    <footer className="py-8 bg-gray-900 dark:bg-black text-gray-400 text-sm border-t border-gray-800">
+      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-start">
+        <p>&copy; {new Date().getFullYear()} {t('footerRights')}</p>
+        <div className="flex flex-wrap justify-center gap-5 text-xs text-gray-400">
+          <Link href="/" className="hover:text-white transition-colors">{t('navHome')}</Link>
+          <Link href="/#services" className="hover:text-white transition-colors">{t('navServices')}</Link>
+          <Link href="/#contact" className="hover:text-white transition-colors">{t('navContact')}</Link>
+          <Link href="/privacy" className="hover:text-white transition-colors">{t('navPrivacy')}</Link>
+          <Link href="/terms" className="hover:text-white transition-colors">{t('navTerms')}</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

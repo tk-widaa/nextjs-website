@@ -252,6 +252,102 @@ img.reveal-element.reveal-visible {
   }
 }
 
+/* Keyboard Focus Accessibility */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Accessibility Mode: High Contrast */
+html.high-contrast {
+  --primary: #0b3bb5;
+  --primary-hover: #062575;
+  --card-border: #0f172a;
+}
+
+/* الوضع الفاتح عند تفعيل التباين العالي: تحويل النصوص الرمادية إلى أسود ناصع */
+html.high-contrast:not(.dark) {
+  --foreground: #000000;
+}
+
+html.high-contrast:not(.dark) [class*="text-gray-"],
+html.high-contrast:not(.dark) [class*="text-slate-"],
+html.high-contrast:not(.dark) ::placeholder {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* الحفاظ على وضوح النصوص باللون الأبيض داخل الأقسام ذات الخلفية الداكنة (مثل التواصل والفوتر) */
+html.high-contrast:not(.dark) #contact [class*="text-gray-"],
+html.high-contrast:not(.dark) #contact [class*="text-slate-"],
+html.high-contrast:not(.dark) footer [class*="text-gray-"],
+html.high-contrast:not(.dark) footer [class*="text-slate-"],
+html.high-contrast:not(.dark) .bg-slate-900 [class*="text-gray-"],
+html.high-contrast:not(.dark) .bg-gray-900 [class*="text-gray-"] {
+  color: #ffffff !important;
+}
+
+html.high-contrast:not(.dark) #contact input,
+html.high-contrast:not(.dark) #contact select,
+html.high-contrast:not(.dark) #contact textarea,
+html.high-contrast:not(.dark) #contact input::placeholder,
+html.high-contrast:not(.dark) #contact textarea::placeholder {
+  color: #000000 !important;
+}
+
+html.high-contrast.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --card-bg: #0a0f1c;
+  --card-border: #e2e8f0;
+}
+
+/* الوضع الداكن عند تفعيل التباين العالي: تحويل كافة النصوص الرمادية إلى أبيض ناصع */
+html.high-contrast.dark [class*="text-gray-"],
+html.high-contrast.dark [class*="text-slate-"],
+html.high-contrast.dark ::placeholder {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html.high-contrast a,
+html.high-contrast button,
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+  border-color: currentColor;
+}
+
+html.high-contrast :focus-visible {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 3px;
+}
+
+/* Accessibility Mode: Larger Text */
+html.large-text {
+  font-size: 115%;
+}
+
+/* Accessibility Mode: Reduced Motion + Keyboard Focus Boost */
+html.reduced-motion {
+  scroll-behavior: auto;
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.reduced-motion :focus-visible {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 3px;
+}
+
 /* 
   كود مسؤول عن إخفاء مؤشرات التطوير ومسارات الملفات التلقائية لـ Next.js:
   - يقوم بإخفاء الشارة العائمة ومسار الملفات (مثل app/services/...) التي يعرضها إطار Next.js في وضع التطوير داخل المتصفح.
