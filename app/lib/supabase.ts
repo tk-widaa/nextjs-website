@@ -23,40 +23,85 @@ export interface SiteItem {
 }
 
 export type SiteSectionKey =
+  | 'texts'
   | 'services'
   | 'portfolio'
   | 'software_websites'
-  | 'texts';
+  | 'service_mep'
+  | 'service_production'
+  | 'service_parts'
+  | 'service_consulting'
+  | 'service_maintenance';
 
 export const SITE_SECTIONS: Array<{
   key: SiteSectionKey;
+  group: 'home' | 'services_pages';
   labelAr: string;
   labelEn: string;
   hintAr: string;
 }> = [
   {
+    key: 'texts',
+    group: 'home',
+    labelAr: 'النصوص والعناوين الرئيسية',
+    labelEn: 'Main Texts & Headings',
+    hintAr: 'تعديل نصوص الواجهة الرئيسية وقسم من نحن والتواصل.',
+  },
+  {
     key: 'services',
+    group: 'home',
     labelAr: 'بطاقات الخدمات الرئيسية',
     labelEn: 'Main Service Cards',
-    hintAr: 'البطاقات الست في الصفحة الرئيسية (MEP، خطوط الإنتاج، أجزاء مخصصة، استشارات، صيانة، تطوير الويب).',
+    hintAr: 'البطاقات الست في الصفحة الرئيسية.',
   },
   {
     key: 'portfolio',
-    labelAr: 'بطاقات سجل الإنجازات',
-    labelEn: 'Track Record / Portfolio Cards',
-    hintAr: 'بطاقات المشاريع المنجزة في الصفحة الرئيسية مع صورها.',
+    group: 'home',
+    labelAr: 'سجل الإنجازات',
+    labelEn: 'Track Record / Portfolio',
+    hintAr: 'بطاقات المشاريع المنجزة وصورها في الصفحة الرئيسية.',
   },
   {
     key: 'software_websites',
-    labelAr: 'أنواع المواقع (تطوير الويب)',
-    labelEn: 'Website Types (Software Page)',
-    hintAr: 'البطاقات المعروضة في صفحة تطوير وتصميم مواقع الويب.',
+    group: 'services_pages',
+    labelAr: 'تطوير مواقع الويب',
+    labelEn: 'Web Design & Development',
+    hintAr: 'بطاقات أنواع المواقع في صفحة /services/software.',
   },
   {
-    key: 'texts',
-    labelAr: 'النصوص والعناوين العامة',
-    labelEn: 'Site Texts & Headings',
-    hintAr: 'نصوص وعناوين مخصصة (استخدم العنوان كمفتاح مثل hero_title أو about_heading أو نصاً عاماً).',
+    key: 'service_mep',
+    group: 'services_pages',
+    labelAr: 'صفحة أنظمة MEP',
+    labelEn: 'MEP Systems Page',
+    hintAr: 'الأقسام والصور داخل صفحة /services/mep.',
+  },
+  {
+    key: 'service_production',
+    group: 'services_pages',
+    labelAr: 'صفحة خطوط الإنتاج',
+    labelEn: 'Production Lines Page',
+    hintAr: 'الأقسام والصور داخل صفحة /services/production-lines.',
+  },
+  {
+    key: 'service_parts',
+    group: 'services_pages',
+    labelAr: 'صفحة الأجزاء المخصصة',
+    labelEn: 'Custom Parts Page',
+    hintAr: 'الأقسام والصور داخل صفحة /services/custom-parts.',
+  },
+  {
+    key: 'service_consulting',
+    group: 'services_pages',
+    labelAr: 'صفحة الاستشارات الهندسية',
+    labelEn: 'Consulting Page',
+    hintAr: 'الأقسام والصور داخل صفحة /services/consulting.',
+  },
+  {
+    key: 'service_maintenance',
+    group: 'services_pages',
+    labelAr: 'صفحة الصيانة والتشغيل',
+    labelEn: 'Maintenance Page',
+    hintAr: 'الأقسام والصور داخل صفحة /services/online-maintenance.',
   },
 ];
 

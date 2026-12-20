@@ -4,6 +4,7 @@ import "./globals.css";
 import { AppProvider } from "./context/AppContext";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "./lib/site";
+import InstallAppBanner from "./components/InstallAppBanner";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -85,11 +86,31 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "معيار | miyar",
+    alternateName: "miyar Engineering & Software Solutions",
+    url: SITE_URL,
+    logo: `${SITE_URL}/og-image.jpg`,
+    image: `${SITE_URL}/og-image.jpg`,
+    description:
+      "مؤسسة معيار (miyar) - خبراء في تقديم الحلول الهندسية والبرمجية المتكاملة: تصميم أنظمة المباني (MEP)، خطوط الإنتاج، وتطوير وتصميم مواقع الويب.",
+    email: "hamzaelzain.eng@gmail.com",
+    telephone: "+249116613320",
+    sameAs: ["https://wa.me/249116613320"],
+  };
+
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning className={`${cairo.variable}`}>
       <body className="min-h-screen flex flex-col font-sans bg-background text-foreground antialiased transition-colors duration-200">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <AppProvider>
           {children}
+          <InstallAppBanner />
         </AppProvider>
         <Analytics />
       </body>

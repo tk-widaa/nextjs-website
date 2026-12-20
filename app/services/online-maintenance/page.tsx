@@ -84,5 +84,5 @@ const maintenanceData: ServicePageData = {
 };
 
 export default function OnlineMaintenanceService() {
-  return <ServiceDetailView data={maintenanceData} />;
+  return <ServiceDetailView data={maintenanceData} sectionKey="service_maintenance" />;
 }

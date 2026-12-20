@@ -13,6 +13,109 @@ import {
   deleteSiteImage,
 } from '../lib/supabase';
 
+const DEFAULT_SEED_ITEMS: Array<{
+  section: SiteSectionKey;
+  title: string;
+  description: string;
+  image_url: string | null;
+  sort_order: number;
+}> = [
+  {
+    section: 'texts',
+    title: 'hero_description',
+    description:
+      'مؤسسة معيار بقيادة المهندس / حمزة متخصصة في تقديم الحلول الهندسية المتكاملة في مجالات أنظمة المباني وخطوط الإنتاج، ننهض بمشاريعك بحلول مبتكرة وعملية.',
+    image_url: null,
+    sort_order: 1,
+  },
+  {
+    section: 'texts',
+    title: 'about_heading',
+    description: 'نؤمن أن كل مشكلة هندسية لها حل ذكي',
+    image_url: null,
+    sort_order: 2,
+  },
+  {
+    section: 'texts',
+    title: 'about_description',
+    description:
+      'نحن فريق هندسي بقيادة مهندس ميكانيكي متخصص، نمتلك خبرة واسعة في أنظمة التكييف والتهوية (HVAC)، أنظمة مكافحة الحريق، الأنظمة الصحية، وأنظمة السلامة. مهمتنا هي الوصول للحل بأعلى كفاءة وأقل تكلفة.',
+    image_url: null,
+    sort_order: 3,
+  },
+  {
+    section: 'services',
+    title: 'تصميم أنظمة MEP',
+    description: 'تصميم أنظمة التكييف والتهوية (HVAC)، مكافحة الحريق (Firefighting)، الأنظمة الصحية، والسلامة.',
+    image_url: '/images/Profile/mep.jpg',
+    sort_order: 1,
+  },
+  {
+    section: 'services',
+    title: 'خطوط الإنتاج',
+    description: 'تصميم وتطوير خطوط الإنتاج، تحليل الأعطال وإيجاد الحلول الجبرية لتحسين كفاءة التشغيل.',
+    image_url: '/images/Profile/production_lines.jpg',
+    sort_order: 2,
+  },
+  {
+    section: 'services',
+    title: 'تصميم أجزاء مخصصة',
+    description: 'تصميم قطع ميكانيكية حسب الطلب وتعديل تصميمات قائمة لحل مشاكل فنية.',
+    image_url: '/images/Profile/custom_parts.jpg',
+    sort_order: 3,
+  },
+  {
+    section: 'services',
+    title: 'الاستشارات الهندسية',
+    description: 'مراجعة التصميمات بدقة، تقديم حلول فنية للمشاكل الهندسية ودعم المشاريع بالخبرات.',
+    image_url: '/images/Profile/consultancy.jpg',
+    sort_order: 4,
+  },
+  {
+    section: 'services',
+    title: 'الصيانة والتشغيل',
+    description: 'تشخيص الأعطال المعقدة عن بعد، دعم فني مباشر فعال، ومتابعة تشغيل الأنظمة.',
+    image_url: '/images/Profile/maintenance.jpg',
+    sort_order: 5,
+  },
+  {
+    section: 'services',
+    title: 'تطوير و تصميم مواقع الويب',
+    description:
+      'نُحوّل أفكارك إلى مواقع ويب احترافية تجمع بين التصميم العصري والبرمجة المتقنة؛ لنمنح مشروعك واجهة رقمية سريعة، متجاوبة، ومصممة خصيصاً لتحقيق النمو والتميز.',
+    image_url: '/images/Profile/Software.jpg',
+    sort_order: 6,
+  },
+  {
+    section: 'portfolio',
+    title: 'تصميم أنظمة التكييف لمجمع تجاري',
+    description: 'حساب الأحمال الحرارية التفصيلية وتوزيع مجاري الهواء لأنظمة الشيلر والباكج وفق معايير ASHRAE.',
+    image_url: '/images/mep/5978737632046943510.jpg',
+    sort_order: 1,
+  },
+  {
+    section: 'portfolio',
+    title: 'تطوير خط إنتاج وتعبئة أوتوماتيكي',
+    description: 'إعادة تصميم منظومة النواقل ودمج الحساسات الذكية ولوحات التحكم لتقليل الأعطال بنسبة 35%.',
+    image_url: '/images/production_lines/5978737632046943518.jpg',
+    sort_order: 2,
+  },
+  {
+    section: 'portfolio',
+    title: 'شبكة مكافحة الحريق لمستودعات مركزية',
+    description: 'تصميم شبكات الرشاشات الأوتوماتيكية ومحطة مضخات الحريق والحسابات الهيدروليكية وفق NFPA.',
+    image_url: '/images/mep/5978737632046943511.jpg',
+    sort_order: 3,
+  },
+  {
+    section: 'portfolio',
+    title: 'منصة رقمية وموقع متكامل للشركات',
+    description: 'تصميم وبرمجة واجهة رقمية ثنائية اللغة سريعة الاستجابة ومتوافقة مع محركات البحث.',
+    image_url: '/images/Profile/Software.jpg',
+    sort_order: 4,
+  },
+];
+
 export default function AdminDashboardPage() {
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -40,6 +143,13 @@ export default function AdminDashboardPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [removeCurrentImage, setRemoveCurrentImage] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [seeding, setSeeding] = useState(false);
+
+  // Admin Display Name (saved in Supabase user_metadata + localStorage)
+  const [adminName, setAdminName] = useState<string>('');
+  const [nameInput, setNameInput] = useState<string>('');
+  const [needsNameSetup, setNeedsNameSetup] = useState<boolean>(false);
+  const [savingName, setSavingName] = useState<boolean>(false);
 
   const loadItems = useCallback(async () => {
     if (!supabase) return;
@@ -65,17 +175,40 @@ export default function AdminDashboardPage() {
       return;
     }
 
+    const resolveAdminName = (sessionUser: User | null) => {
+      if (!sessionUser) {
+        setAdminName('');
+        setNeedsNameSetup(false);
+        return;
+      }
+      const metaName = (sessionUser.user_metadata?.display_name as string | undefined)?.trim();
+      const localName = typeof window !== 'undefined'
+        ? (localStorage.getItem('miyar_admin_name') || '').trim()
+        : '';
+      const resolved = metaName || localName;
+      if (resolved) {
+        setAdminName(resolved);
+        setNeedsNameSetup(false);
+      } else {
+        setNeedsNameSetup(true);
+      }
+    };
+
     supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
+      const sessionUser = data.session?.user ?? null;
+      setUser(sessionUser);
+      resolveAdminName(sessionUser);
       setAuthLoading(false);
-      if (data.session?.user) {
+      if (sessionUser) {
         loadItems();
       }
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
+      const sessionUser = session?.user ?? null;
+      setUser(sessionUser);
+      resolveAdminName(sessionUser);
+      if (sessionUser) {
         loadItems();
       } else {
         setItems([]);
@@ -102,6 +235,21 @@ export default function AdminDashboardPage() {
       setAuthError('بيانات الدخول غير صحيحة أو تعذر الاتصال بالخادم.');
     }
     setSigningIn(false);
+  };
+
+  const handleSaveAdminName = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = nameInput.trim();
+    if (!clean) return;
+    setSavingName(true);
+    localStorage.setItem('miyar_admin_name', clean);
+    if (supabase) {
+      await supabase.auth.updateUser({ data: { display_name: clean } });
+    }
+    setAdminName(clean);
+    setNeedsNameSetup(false);
+    setNameInput('');
+    setSavingName(false);
   };
 
   const handleLogout = async () => {
@@ -232,6 +380,28 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleSeedDefaultContent = async () => {
+    if (!supabase) return;
+    setSeeding(true);
+    setStatusMessage(null);
+    const { error } = await supabase.from('site_items').insert(
+      DEFAULT_SEED_ITEMS.map((item) => ({
+        ...item,
+        image_path: null,
+      }))
+    );
+    if (error) {
+      setStatusMessage({ type: 'error', text: `فشل الاستيراد: ${error.message}` });
+    } else {
+      setStatusMessage({
+        type: 'success',
+        text: 'تم استيراد بطاقات وصور ونصوص الموقع الحالية إلى لوحة التحكم بنجاح.',
+      });
+      await loadItems();
+    }
+    setSeeding(false);
+  };
+
   const filteredItems =
     activeSection === 'all' ? items : items.filter((item) => item.section === activeSection);
 
@@ -333,12 +503,22 @@ export default function AdminDashboardPage() {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-black text-primary">لوحة إدارة محتوى الموقع</h1>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              المسجل: {user.email}
+            <p className="text-sm font-bold text-gray-800 dark:text-gray-100 mt-0.5">
+              {adminName ? `مرحباً باشمهندس : ${adminName}` : `المسجل: ${user.email}`}
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {items.length === 0 && (
+              <button
+                type="button"
+                onClick={handleSeedDefaultContent}
+                disabled={seeding}
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
+              >
+                {seeding ? 'جاري الاستيراد...' : 'استيراد محتوى وصور الموقع الحالي'}
+              </button>
+            )}
             <Link
               href="/"
               className="px-4 py-2 rounded-xl border border-gray-300 dark:border-slate-700 text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-primary transition-colors"
@@ -355,6 +535,37 @@ export default function AdminDashboardPage() {
           </div>
         </div>
       </header>
+
+      {needsNameSetup && (
+        <div className="bg-blue-50 dark:bg-blue-950/40 border-b border-blue-200 dark:border-blue-900 px-6 py-4">
+          <form
+            onSubmit={handleSaveAdminName}
+            className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3"
+          >
+            <label htmlFor="admin-display-name" className="text-sm font-bold text-gray-800 dark:text-gray-100">
+              مرحباً بك في أول دخول! أدخل اسمك ليتم حفظه والترحيب بك عند كل دخول:
+            </label>
+            <div className="flex items-center gap-2 flex-grow sm:flex-grow-0">
+              <input
+                id="admin-display-name"
+                type="text"
+                required
+                value={nameInput}
+                onChange={(e) => setNameInput(e.target.value)}
+                placeholder="مثال: حمزة"
+                className="rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+              <button
+                type="submit"
+                disabled={savingName}
+                className="btn-primary px-4 py-2 text-xs font-bold cursor-pointer disabled:opacity-60"
+              >
+                {savingName ? 'جاري الحفظ...' : 'حفظ الاسم'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       <main className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Form Column */}
@@ -399,15 +610,37 @@ export default function AdminDashboardPage() {
 
               <div>
                 <label htmlFor="item-title" className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">
-                  العنوان (title)
+                  {formSection === 'texts' ? 'مفتاح النص أو العنوان (title)' : 'العنوان (title)'}
                 </label>
+                {formSection === 'texts' && (
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {[
+                      { key: 'hero_description', label: 'وصف الواجهة الرئيسية' },
+                      { key: 'about_heading', label: 'عنوان من نحن' },
+                      { key: 'about_description', label: 'نص من نحن' },
+                    ].map((preset) => (
+                      <button
+                        key={preset.key}
+                        type="button"
+                        onClick={() => setFormTitle(preset.key)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                          formTitle === preset.key
+                            ? 'bg-primary text-white border-primary'
+                            : 'bg-slate-50 dark:bg-slate-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:border-primary'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <input
                   id="item-title"
                   type="text"
                   required
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
-                  placeholder="أدخل عنوان البطاقة أو النص..."
+                  placeholder={formSection === 'texts' ? 'اختر من الأزرار أعلاه أو اكتب عنواناً...' : 'أدخل عنوان البطاقة أو القسم...'}
                   className="w-full rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
@@ -505,35 +738,72 @@ export default function AdminDashboardPage() {
 
         {/* Items List Column */}
         <section className="lg:col-span-7">
-          <div className="flex flex-wrap gap-2 mb-6">
-            <button
-              type="button"
-              onClick={() => setActiveSection('all')}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeSection === 'all'
-                  ? 'bg-primary text-white shadow-sm'
-                  : 'bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-gray-700 dark:text-gray-300'
-              }`}
-            >
-              الكل ({items.length})
-            </button>
-            {SITE_SECTIONS.map((sec) => {
-              const count = items.filter((i) => i.section === sec.key).length;
-              return (
-                <button
-                  type="button"
-                  key={sec.key}
-                  onClick={() => setActiveSection(sec.key)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    activeSection === sec.key
-                      ? 'bg-primary text-white shadow-sm'
-                      : 'bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 text-gray-700 dark:text-gray-300'
-                  }`}
-                >
-                  {sec.labelAr} ({count})
-                </button>
-              );
-            })}
+          <div className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 mb-6 shadow-xs space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveSection('all')}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  activeSection === 'all'
+                    ? 'bg-primary text-white shadow-sm'
+                    : 'bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-300'
+                }`}
+              >
+                الكل ({items.length})
+              </button>
+            </div>
+
+            <div>
+              <p className="text-[11px] font-bold text-gray-400 mb-1.5">الصفحة الرئيسية</p>
+              <div className="flex flex-wrap gap-2">
+                {SITE_SECTIONS.filter((s) => s.group === 'home').map((sec) => {
+                  const count = items.filter((i) => i.section === sec.key).length;
+                  return (
+                    <button
+                      type="button"
+                      key={sec.key}
+                      onClick={() => {
+                        setActiveSection(sec.key);
+                        if (!editingId) setFormSection(sec.key);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        activeSection === sec.key
+                          ? 'bg-primary text-white shadow-sm'
+                          : 'bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-300'
+                      }`}
+                    >
+                      {sec.labelAr} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-[11px] font-bold text-gray-400 mb-1.5">صفحات الخدمات الفرعية</p>
+              <div className="flex flex-wrap gap-2">
+                {SITE_SECTIONS.filter((s) => s.group === 'services_pages').map((sec) => {
+                  const count = items.filter((i) => i.section === sec.key).length;
+                  return (
+                    <button
+                      type="button"
+                      key={sec.key}
+                      onClick={() => {
+                        setActiveSection(sec.key);
+                        if (!editingId) setFormSection(sec.key);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        activeSection === sec.key
+                          ? 'bg-primary text-white shadow-sm'
+                          : 'bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-300'
+                      }`}
+                    >
+                      {sec.labelAr} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {itemsLoading ? (

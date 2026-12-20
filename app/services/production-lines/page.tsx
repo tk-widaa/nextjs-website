@@ -84,5 +84,5 @@ const productionLinesData: ServicePageData = {
 };
 
 export default function ProductionLinesService() {
-  return <ServiceDetailView data={productionLinesData} />;
+  return <ServiceDetailView data={productionLinesData} sectionKey="service_production" />;
 }

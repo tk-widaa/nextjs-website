@@ -101,5 +101,5 @@ const mepData: ServicePageData = {
 };
 
 export default function MEPService() {
-  return <ServiceDetailView data={mepData} />;
+  return <ServiceDetailView data={mepData} sectionKey="service_mep" />;
 }

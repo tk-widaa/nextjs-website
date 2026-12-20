@@ -84,5 +84,5 @@ const customPartsData: ServicePageData = {
 };
 
 export default function CustomPartsService() {
-  return <ServiceDetailView data={customPartsData} />;
+  return <ServiceDetailView data={customPartsData} sectionKey="service_parts" />;
 }

@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import ServiceNav from './ServiceNav';
 import SiteFooter from './SiteFooter';
 import InteractiveImage from './InteractiveImage';
 import { useApp } from '../context/AppContext';
+import { fetchSiteItemsBySection, SiteItem } from '../lib/supabase';
 
 export interface BilingualText {
   ar: string;
@@ -31,13 +32,31 @@ export interface ServicePageData {
   features: ServiceFeature[];
 }
 
-export default function ServiceDetailView({ data }: { data: ServicePageData }) {
+export default function ServiceDetailView({
+  data,
+  sectionKey,
+}: {
+  data: ServicePageData;
+  sectionKey?: string;
+}) {
   const { language } = useApp();
   const isAr = language === 'ar';
+  const [dbFeatures, setDbFeatures] = useState<SiteItem[]>([]);
 
   useEffect(() => {
     document.title = isAr ? data.docTitle.ar : data.docTitle.en;
   }, [isAr, data.docTitle.ar, data.docTitle.en]);
+
+  useEffect(() => {
+    if (!sectionKey) return;
+    let active = true;
+    fetchSiteItemsBySection(sectionKey).then((rows) => {
+      if (active) setDbFeatures(rows);
+    });
+    return () => {
+      active = false;
+    };
+  }, [sectionKey]);
 
   return (
     <div className="w-full bg-background text-foreground font-sans min-h-screen flex flex-col transition-colors duration-200">
@@ -56,7 +75,45 @@ export default function ServiceDetailView({ data }: { data: ServicePageData }) {
           </p>
         </header>
 
-        {data.features.map((feature, idx) => (
+        {dbFeatures.length > 0
+          ? dbFeatures.map((item, idx) => {
+              const isReverse = idx % 2 === 1;
+              return (
+                <section
+                  key={item.id}
+                  className={`border-b border-gray-100 dark:border-slate-800 ${
+                    isReverse ? 'bg-gray-50/50 dark:bg-slate-950/40' : ''
+                  }`}
+                >
+                  <div
+                    className={`flex flex-col ${
+                      isReverse ? 'md:flex-row-reverse' : 'md:flex-row'
+                    } gap-10 items-center py-20 px-6 max-w-7xl mx-auto`}
+                  >
+                    <div className={item.image_url ? 'w-full md:w-1/2' : 'w-full max-w-3xl mx-auto'}>
+                      <h2 className="text-2xl md:text-3xl font-bold mb-6 rtl:border-r-4 rtl:pr-4 ltr:border-l-4 ltr:pl-4 border-primary text-gray-900 dark:text-white">
+                        {item.title}
+                      </h2>
+                      {item.description && (
+                        <p className="text-base md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed">
+                          {item.description}
+                        </p>
+                      )}
+                    </div>
+                    {item.image_url && (
+                      <div className="w-full md:w-1/2 relative h-[340px] md:h-[460px] rounded-2xl overflow-hidden shadow-xl border border-gray-100 dark:border-slate-800">
+                        <InteractiveImage
+                          src={item.image_url}
+                          alt={item.title}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </section>
+              );
+            })
+          : data.features.map((feature, idx) => (
           <section
             key={idx}
             className={`border-b border-gray-100 dark:border-slate-800 ${

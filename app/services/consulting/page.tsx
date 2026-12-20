@@ -84,5 +84,5 @@ const consultingData: ServicePageData = {
 };
 
 export default function ConsultingService() {
-  return <ServiceDetailView data={consultingData} />;
+  return <ServiceDetailView data={consultingData} sectionKey="service_consulting" />;
 }
