@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useApp } from './context/AppContext';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import InteractiveImage from './components/InteractiveImage';
+import { fetchSiteItemsBySection, SiteItem } from './lib/supabase';
 
 interface PortfolioProject {
   id: number;
@@ -108,6 +109,33 @@ export default function Home() {
   const [clientDetails, setClientDetails] = useState('');
   const [sendMethod, setSendMethod] = useState<'whatsapp' | 'gmail'>('whatsapp');
   const [formFeedback, setFormFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
+
+  // Supabase Dynamic Content State (with graceful static fallback)
+  const [dbServices, setDbServices] = useState<SiteItem[]>([]);
+  const [dbPortfolio, setDbPortfolio] = useState<SiteItem[]>([]);
+  const [dbTexts, setDbTexts] = useState<SiteItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetchSiteItemsBySection('services'),
+      fetchSiteItemsBySection('portfolio'),
+      fetchSiteItemsBySection('texts'),
+    ]).then(([srv, port, txt]) => {
+      if (!active) return;
+      setDbServices(srv);
+      setDbPortfolio(port);
+      setDbTexts(txt);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const getTextOverride = (key: string, fallback: string) => {
+    const match = dbTexts.find((item) => item.title.trim() === key && item.description?.trim());
+    return match?.description?.trim() || fallback;
+  };
 
   useEffect(() => {
     document.title = isAr
@@ -506,7 +534,7 @@ export default function Home() {
                 <span className="text-primary">{t('heroTitleHighlight')}</span>
               </h1>
               <p className="text-base md:text-xl text-gray-700 dark:text-gray-300 mb-8 leading-relaxed max-w-xl">
-                {t('heroDescription')}
+                {getTextOverride('hero_description', t('heroDescription'))}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="#contact" className="btn-primary text-base md:text-lg px-8 py-3.5">
@@ -540,10 +568,10 @@ export default function Home() {
             {t('aboutTag')}
           </h2>
           <h3 className="text-2xl md:text-4xl font-bold mb-6 text-gray-900 dark:text-white">
-            {t('aboutHeading')}
+            {getTextOverride('about_heading', t('aboutHeading'))}
           </h3>
           <p className="text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            {t('aboutDescription')}
+            {getTextOverride('about_description', t('aboutDescription'))}
           </p>
         </section>
 
@@ -561,6 +589,44 @@ export default function Home() {
 
             {/* The 6 Services Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {dbServices.length > 0 ? (
+                dbServices.map((item) => (
+                  <Link
+                    key={item.id}
+                    href="/#contact"
+                    className="relative overflow-hidden bg-gradient-to-br from-white via-white to-blue-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/25 p-8 card-hover shadow-soft border border-gray-200/80 dark:border-slate-800 flex flex-col group block"
+                  >
+                    <div className="absolute -bottom-8 -end-8 w-44 h-44 bg-blue-500/10 dark:bg-blue-400/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all pointer-events-none" />
+                    <div className="relative z-10 flex flex-col flex-grow">
+                      {item.image_url && (
+                        <div className="relative h-40 w-full mb-5 rounded-xl overflow-hidden border border-gray-100 dark:border-slate-800">
+                          <Image
+                            src={item.image_url}
+                            alt={item.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="border-primary rtl:border-r-4 rtl:pr-3.5 ltr:border-l-4 ltr:pl-3.5 mb-8">
+                        <h4 className="text-xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-primary transition-colors">
+                          {item.title}
+                        </h4>
+                        {item.description && (
+                          <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+                      <span className="mt-auto self-end text-xs font-bold text-primary bg-primary/5 dark:bg-primary/15 px-3 py-1.5 rounded-full group-hover:bg-primary group-hover:text-white transition-all">
+                        {t('clickToBrowse')}
+                      </span>
+                    </div>
+                  </Link>
+                ))
+              ) : (
+                <>
               {/* Card 1: MEP */}
               <Link
                 href="/services/mep"
@@ -823,6 +889,8 @@ export default function Home() {
                   </div>
                 </div>
               </Link>
+                </>
+              )}
             </div>
           </div>
         </section>
@@ -1010,7 +1078,45 @@ export default function Home() {
 
             {/* Case Study Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {filteredPortfolio.map((project) => (
+              {dbPortfolio.length > 0 ? (
+                dbPortfolio.map((project) => (
+                  <article
+                    key={project.id}
+                    className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-soft hover:shadow-xl border border-gray-200/80 dark:border-slate-800 transition-all duration-300 flex flex-col group"
+                  >
+                    {project.image_url && (
+                      <div className="relative h-56 md:h-64 w-full bg-slate-100 dark:bg-slate-800 border-b border-gray-100 dark:border-slate-800 overflow-hidden">
+                        <InteractiveImage
+                          src={project.image_url}
+                          alt={project.title}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                      </div>
+                    )}
+                    <div className="p-6 md:p-7 flex flex-col flex-grow">
+                      <div className="border-primary rtl:border-r-4 rtl:pr-3.5 ltr:border-l-4 ltr:pl-3.5 mb-4">
+                        <h4 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors mb-2">
+                          {project.title}
+                        </h4>
+                        {project.description && (
+                          <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                            {project.description}
+                          </p>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleRequestSimilarProject('استشارة هندسية', project.title)}
+                        className="mt-auto w-full py-2.5 px-4 rounded-xl border border-primary/30 text-primary font-bold text-xs md:text-sm hover:bg-primary hover:text-white transition-all cursor-pointer flex items-center justify-center gap-2"
+                      >
+                        <span>{t('portfolioRequestSimilar')}</span>
+                        <span>{isAr ? '←' : '→'}</span>
+                      </button>
+                    </div>
+                  </article>
+                ))
+              ) : (
+                filteredPortfolio.map((project) => (
                 <article
                   key={project.id}
                   className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-soft hover:shadow-xl border border-gray-200/80 dark:border-slate-800 transition-all duration-300 flex flex-col group"
@@ -1068,7 +1174,8 @@ export default function Home() {
                     </button>
                   </div>
                 </article>
-              ))}
+              ))
+              )}
             </div>
           </div>
         </section>
