@@ -7,7 +7,7 @@ import { useApp } from '../context/AppContext';
 import AccessibilityMenu from './AccessibilityMenu';
 
 export default function ServiceNav() {
-  const { language, theme, toggleLanguage, toggleTheme, t } = useApp();
+  const { language, theme, toggleLanguage, toggleTheme, t, settings } = useApp();
   const isAr = language === 'ar';
 
   return (
@@ -24,7 +24,7 @@ export default function ServiceNav() {
         <Link href="/" className="flex items-center gap-2.5 text-2xl font-bold text-primary transition-opacity hover:opacity-80">
           <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 bg-white ring-1 ring-primary/20">
             <Image
-              src="/icon-192.png"
+              src={settings.logo_url || "/icon-192.png"}
               alt={t('brandName')}
               fill
               sizes="32px"

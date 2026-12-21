@@ -7,50 +7,17 @@ import SiteFooter from './SiteFooter';
 import { useApp } from '../context/AppContext';
 
 export default function PrivacyView() {
-  const { language } = useApp();
+  const { language, t, emailAddress, whatsappNumber, whatsappUrl } = useApp();
   const isAr = language === 'ar';
 
   useEffect(() => {
-    document.title = isAr ? 'سياسة الخصوصية | معيار' : 'Privacy Policy | miyar';
-  }, [isAr]);
+    document.title = `${t('privacyPolicyTitle')} | ${t('brandName')}`;
+  }, [t]);
 
-  const sections = isAr
-    ? [
-        {
-          title: '1. المعلومات التي نتعامل معها',
-          body: 'نحن في مؤسسة معيار (miyar) نحترم خصوصيتك بالكامل. لا يجمع هذا الموقع بيانات شخصية تلقائية أو حسابات مستخدمين. المعلومات التي ترسلها عبر نموذج طلب الخدمة يتم توجيهها مباشرة بإرادتك عبر تطبيق واتساب أو تطبيق البريد الإلكتروني الخاص بك.',
-        },
-        {
-          title: '2. التفضيلات المحفوظة محلياً (Local Storage)',
-          body: 'يستخدم الموقع ذاكرة المتصفح المحلية فقط لحفظ تفضيلات العرض الخاصة بك مثل اللغة (العربية أو الإنجليزية)، وضع الإضاءة (الفاتح أو الداكن)، وإعدادات تسهيل الوصول (التباين العالي وتكبير الخط). هذه البيانات تبقى داخل جهازك ولا تُرسل إلى خوادم خارجية.',
-        },
-        {
-          title: '3. التحليلات والأداء',
-          body: 'قد نستخدم إحصائيات أداء مجهولة المصدر (مثل Vercel Analytics) لقياس سرعة الموقع وتحسين تجربة التصفح دون تتبع هويتك الشخصية أو بيع أي بيانات لأطراف ثالثة.',
-        },
-        {
-          title: '4. التواصل معنا',
-          body: 'إذا كانت لديك أي استفسارات حول سياسة الخصوصية أو إدارة بيانات التواصل، يمكنك مراسلتنا مباشرة عبر البريد الإلكتروني hamzaelzain.eng@gmail.com أو عبر واتساب.',
-        },
-      ]
-    : [
-        {
-          title: '1. Information We Handle',
-          body: 'At miyar, we fully respect your privacy. This website does not require user accounts or automatically harvest personal profiles. Details you enter into the service request form are transmitted directly by you via your chosen WhatsApp or email client.',
-        },
-        {
-          title: '2. Local Browser Preferences',
-          body: 'We store display preferences locally in your browser (localStorage), including selected language (Arabic/English), color theme (Light/Dark), and accessibility settings (High Contrast, Larger Text, Reduced Motion). These preferences remain on your device.',
-        },
-        {
-          title: '3. Privacy-Focused Analytics',
-          body: 'We may use aggregated, privacy-preserving performance metrics (such as Vercel Analytics) to monitor site reliability and loading speed without tracking personal identities or sharing data with third parties.',
-        },
-        {
-          title: '4. Contact Us',
-          body: 'For any privacy inquiries, please contact us directly at hamzaelzain.eng@gmail.com or via our official WhatsApp line.',
-        },
-      ];
+  const paragraphs = t('privacyPolicyBody')
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 
   return (
     <div className="w-full bg-background text-foreground font-sans min-h-screen flex flex-col transition-colors duration-200">
@@ -61,27 +28,43 @@ export default function PrivacyView() {
             {isAr ? 'الشفافية والخصوصية' : 'Transparency & Privacy'}
           </span>
           <h1 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white">
-            {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
+            {t('privacyPolicyTitle')}
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-            {isAr ? 'مؤسسة معيار للحلول الهندسية والبرمجية (miyar)' : 'miyar Engineering & Software Solutions'}
+            {t('brandName')} - {t('brandSub')}
           </p>
         </div>
 
         <div className="space-y-6">
-          {sections.map((sec, idx) => (
+          {paragraphs.map((text, idx) => (
             <section
               key={idx}
               className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 shadow-soft"
             >
-              <h2 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-3">
-                {sec.title}
-              </h2>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm md:text-base">
-                {sec.body}
+              <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-sm md:text-base whitespace-pre-line">
+                {text}
               </p>
             </section>
           ))}
+
+          <section className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 shadow-soft">
+            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+              {isAr ? 'التواصل معنا' : 'Contact Us'}
+            </h2>
+            <div className="flex flex-col gap-2 text-sm text-gray-600 dark:text-gray-300">
+              <a href={`mailto:${emailAddress}`} className="text-primary font-bold hover:underline">
+                {emailAddress}
+              </a>
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-600 dark:text-emerald-400 font-bold hover:underline"
+              >
+                {isAr ? `واتساب (${whatsappNumber})` : `WhatsApp (${whatsappNumber})`}
+              </a>
+            </div>
+          </section>
         </div>
 
         <div className="mt-12 flex flex-wrap gap-4">

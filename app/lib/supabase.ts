@@ -168,3 +168,53 @@ export async function deleteSiteImage(imagePath: string | null | undefined): Pro
     console.error('Supabase deleteSiteImage error:', err);
   }
 }
+
+export async function logAdminActivity(
+  adminEmail: string,
+  action: string,
+  section: string,
+  summary: string
+): Promise<void> {
+  if (!supabase) return;
+  try {
+    await supabase.from('activity_logs').insert([
+      {
+        admin_email: adminEmail,
+        action,
+        section,
+        summary,
+      },
+    ]);
+  } catch {
+    // Non-blocking audit log
+  }
+}
+
+export async function recordSiteVisit(pagePath: string): Promise<void> {
+  if (!supabase || typeof window === 'undefined') return;
+  try {
+    let visitorId = localStorage.getItem('miyar_visitor_id');
+    if (!visitorId) {
+      visitorId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      localStorage.setItem('miyar_visitor_id', visitorId);
+    }
+
+    const sessionKey = `miyar_visit_logged:${pagePath}`;
+    if (sessionStorage.getItem(sessionKey) === '1') {
+      return;
+    }
+
+    const { error } = await supabase.from('site_visits').insert([
+      {
+        page_path: pagePath,
+        visitor_id: visitorId,
+      },
+    ]);
+
+    if (!error) {
+      sessionStorage.setItem(sessionKey, '1');
+    }
+  } catch {
+    // Non-blocking analytics
+  }
+}
