@@ -618,6 +618,11 @@ export default function AdminDashboardPage() {
                       { key: 'hero_description', label: 'وصف الواجهة الرئيسية' },
                       { key: 'about_heading', label: 'عنوان من نحن' },
                       { key: 'about_description', label: 'نص من نحن' },
+                      { key: 'portfolio_stat1_value', label: 'عدد المشاريع المنجزة' },
+                      { key: 'portfolio_stat1_label', label: 'وصف المشاريع المنجزة' },
+                      { key: 'portfolio_stat2_value', label: 'نسبة الالتزام بالكود' },
+                      { key: 'portfolio_stat3_value', label: 'نسبة تحسين الكفاءة' },
+                      { key: 'portfolio_stat4_value', label: 'رقم الدعم الفني' },
                     ].map((preset) => (
                       <button
                         key={preset.key}

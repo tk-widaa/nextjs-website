@@ -22,9 +22,9 @@ export default function ServiceNav() {
       <nav className="p-4 md:px-10 border-b border-gray-100 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 sticky top-0 z-50 shadow-xs backdrop-blur-md flex justify-between items-center transition-colors duration-200">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5 text-2xl font-bold text-primary transition-opacity hover:opacity-80">
-          <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 ring-1 ring-primary/20">
+          <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 bg-white ring-1 ring-primary/20">
             <Image
-              src="/images/Profile/logo.jpg"
+              src="/icon-192.png"
               alt={t('brandName')}
               fill
               sizes="32px"

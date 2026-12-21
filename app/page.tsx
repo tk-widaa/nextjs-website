@@ -313,9 +313,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex justify-between items-center">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-85 group">
-            <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 ring-2 ring-primary/20 group-hover:ring-primary transition-all">
+            <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-white ring-2 ring-primary/20 group-hover:ring-primary transition-all">
               <Image
-                src="/images/Profile/logo.jpg"
+                src="/icon-192.png"
                 alt={t('brandName')}
                 fill
                 sizes="36px"
@@ -473,35 +473,35 @@ export default function Home() {
         />
 
         <div
-          className={`absolute top-0 end-0 h-full w-[80%] max-w-sm bg-white dark:bg-slate-900 shadow-2xl pt-24 px-6 transition-transform duration-500 ease-in-out ${
+          className={`absolute top-0 start-0 h-full w-[80%] max-w-sm bg-white dark:bg-slate-900 shadow-2xl pt-24 px-6 transition-transform duration-500 ease-in-out ${
             isMenuOpen ? 'translate-x-0' : 'rtl:translate-x-full ltr:-translate-x-full'
-          } border-s border-gray-100 dark:border-slate-800 flex flex-col`}
+          } border-e border-gray-100 dark:border-slate-800 flex flex-col`}
         >
-          <div className="flex flex-col gap-5 text-lg font-bold text-gray-800 dark:text-gray-100">
-            <Link href="#about" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-1">
+          <div className="flex flex-col divide-y divide-gray-100 dark:divide-slate-800 text-lg font-bold text-gray-800 dark:text-gray-100">
+            <Link href="#about" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
               {t('navAbout')}
             </Link>
-            <Link href="#services" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-1">
+            <Link href="#services" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
               {t('navServices')}
             </Link>
-            <Link href="#tools" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-1">
+            <Link href="#tools" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
               {t('navTools')}
             </Link>
-            <Link href="#portfolio" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-1">
+            <Link href="#portfolio" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
               {t('navPortfolio')}
             </Link>
-            <Link href="#contact" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-1">
+            <Link href="#contact" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
               {t('navContact')}
             </Link>
-
-            <Link
-              href="#contact"
-              onClick={() => setIsMenuOpen(false)}
-              className="btn-primary mt-4 w-full text-center py-3"
-            >
-              {t('navRequestService')}
-            </Link>
           </div>
+
+          <Link
+            href="#contact"
+            onClick={() => setIsMenuOpen(false)}
+            className="btn-primary mt-6 w-full text-center py-3"
+          >
+            {t('navRequestService')}
+          </Link>
         </div>
       </div>
 
@@ -1034,10 +1034,22 @@ export default function Home() {
             {/* Key Impact Metrics Bar */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
               {[
-                { val: t('portfolioStat1Value'), label: t('portfolioStat1Label') },
-                { val: t('portfolioStat2Value'), label: t('portfolioStat2Label') },
-                { val: t('portfolioStat3Value'), label: t('portfolioStat3Label') },
-                { val: t('portfolioStat4Value'), label: t('portfolioStat4Label') },
+                {
+                  val: getTextOverride('portfolio_stat1_value', t('portfolioStat1Value')),
+                  label: getTextOverride('portfolio_stat1_label', t('portfolioStat1Label')),
+                },
+                {
+                  val: getTextOverride('portfolio_stat2_value', t('portfolioStat2Value')),
+                  label: getTextOverride('portfolio_stat2_label', t('portfolioStat2Label')),
+                },
+                {
+                  val: getTextOverride('portfolio_stat3_value', t('portfolioStat3Value')),
+                  label: getTextOverride('portfolio_stat3_label', t('portfolioStat3Label')),
+                },
+                {
+                  val: getTextOverride('portfolio_stat4_value', t('portfolioStat4Value')),
+                  label: getTextOverride('portfolio_stat4_label', t('portfolioStat4Label')),
+                },
               ].map((stat, i) => (
                 <div
                   key={i}
