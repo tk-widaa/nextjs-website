@@ -84,44 +84,52 @@ const mepData: ServicePageData = {
       reverse: false,
     },
     {
-      title: { ar: 'هندسة كفاءة الطاقة.. تقليص التكاليف بذكاء هندسي مستدام', en: 'Renewing energy... cutting costs through smart new approaches' },
-      description: {
-        ar: 'نهتم ارتفاع فواتير الطاقة ليس قدراً محتوماً، بل هو نتيجة لتصميم غير محسوب. نحن نعيد هندسة استهلاك المباني من خلال دراسات حرارية دقيقة وحلول تصميمية متقدمة (Energy Modeling). هدفنا هو خفض استهلاك الطاقة بنسب ملموسة تصل إلى 30-40% دون المساس براحة المستخدمين أو كفاءة التشغيل، مع ضمان توافق المنشأة مع معايير الاستدامة والأبنية الخضراء (ASHRAE / LEED).',
-        en: 'Rising energy bills are not an inevitable fate; rather, they are the result of ill-conceived design. We re-engineer how buildings consume energy through precise thermal analysis and advanced design solutions (Energy Modeling). Our goal is to achieve significant energy savings—ranging from 30% to 40%—without compromising occupant comfort or operational efficiency, all while ensuring the facility complies with sustainability and green building standards (such as ASHRAE and LEED).',
-      },
-      features: [
-  {
-    ar: 'تحليل حراري دقيق (Thermal Modeling): دراسات حسابية لسلوك المبنى الحراري لتحديد نقاط الهدر وتقليل الأحمال الحرارية قبل اختيار المعدات.',
-    en: 'Thermal Modeling: Detailed calculations of the building’s thermal behavior to identify energy losses and reduce thermal loads before selecting equipment.',
+  title: {
+    ar: 'هندسة كفاءة الطاقة.. تقليص التكاليف بذكاء هندسي مستدام',
+    en: 'Energy Efficiency Engineering: Reducing Costs Through Sustainable Smart Solutions',
   },
-  {
-    ar: 'تطوير أنظمة التكييف والإضاءة: تصميم حلول HVAC عالية الكفاءة (Chillers, VRF, Inverters) وتقنيات إضاءة LED ذكية موفرة للطاقة.',
-    en: 'HVAC & Lighting Optimization: Designing high-efficiency HVAC solutions (Chillers, VRF, Inverters) and smart, energy-saving LED lighting systems.',
+  description: {
+    ar: 'ارتفاع فواتير الطاقة ليس قدراً محتوماً، بل هو نتيجة لتصميم غير محسوب. نحن نعيد هندسة استهلاك المباني من خلال دراسات حرارية دقيقة وحلول تصميمية متقدمة (Energy Modeling). هدفنا هو خفض استهلاك الطاقة بنسب ملموسة تصل إلى 30-40% دون المساس براحة المستخدمين أو كفاءة التشغيل، مع ضمان توافق المنشأة مع معايير الاستدامة والأبنية الخضراء (ASHRAE / LEED).',
+    en: 'Rising energy bills are not inevitable; they can result from inefficient design. We re-engineer building energy consumption through precise thermal analysis and advanced Energy Modeling solutions. Our goal is to achieve energy savings of up to 30-40% without compromising occupant comfort or operational efficiency, while ensuring compliance with sustainability and green building standards such as ASHRAE and LEED.',
   },
-  {
-    ar: 'غلاف مبنى محسّن (Building Envelope): اختيار مواد العزل الحراري والزجاجيات المناسبة لموقع المشروع للحد من التسرب الحراري.',
-    en: 'Optimized Building Envelope: Selecting suitable thermal insulation materials and glazing based on project location to minimize heat transfer.',
-  },
-  {
-    ar: 'تحكم ذكي (BMS) وإدارة الأحمال: أنظمة تحكم تعمل على مدار الساعة لضبط الاستهلاك وتقليل الهدر في أوقات انخفاض الطلب.',
-    en: 'Smart Controls (BMS) & Load Management: 24/7 control systems that regulate consumption and reduce energy waste during low-demand periods.',
-  },
-  {
-    ar: 'دراسات جدوى اقتصادية: حسابات دقيقة لفترة الاسترداد (Payback Period) لإثبات العائد على الاستثمار في الحلول الموفرة.',
-    en: 'Economic Feasibility Studies: Accurate payback period calculations to demonstrate the return on investment in energy-saving solutions.',
-  },
-],
-      images: [
-        {
-          src: '/images/mep/5978737632046943513.jpg',
-          alt: { ar: 'إدارة الطاقة والأنظمة الذكية في المباني', en: 'Building Energy Efficiency & Smart Control' },
-        },
-      ],
-      reverse: true,
+
+  points: [
+    {
+      ar: 'تحليل حراري دقيق (Thermal Modeling): دراسات حسابية لسلوك المبنى الحراري لتحديد نقاط الهدر وتقليل الأحمال الحرارية قبل اختيار المعدات.',
+      en: 'Thermal Modeling: Detailed calculations of the building’s thermal behavior to identify energy losses and reduce thermal loads before selecting equipment.',
+    },
+    {
+      ar: 'تطوير أنظمة التكييف والإضاءة: تصميم حلول HVAC عالية الكفاءة (Chillers, VRF, Inverters) وتقنيات إضاءة LED ذكية موفرة للطاقة.',
+      en: 'HVAC & Lighting Optimization: Designing high-efficiency HVAC solutions (Chillers, VRF, Inverters) and smart, energy-saving LED lighting systems.',
+    },
+    {
+      ar: 'غلاف مبنى محسّن (Building Envelope): اختيار مواد العزل الحراري والزجاجيات المناسبة لموقع المشروع للحد من التسرب الحراري.',
+      en: 'Optimized Building Envelope: Selecting suitable thermal insulation materials and glazing based on project location to minimize heat transfer.',
+    },
+    {
+      ar: 'تحكم ذكي (BMS) وإدارة الأحمال: أنظمة تحكم تعمل على مدار الساعة لضبط الاستهلاك وتقليل الهدر في أوقات انخفاض الطلب.',
+      en: 'Smart Controls (BMS) & Load Management: 24/7 control systems that regulate consumption and reduce energy waste during low-demand periods.',
+    },
+    {
+      ar: 'دراسات جدوى اقتصادية: حسابات دقيقة لفترة الاسترداد (Payback Period) لإثبات العائد على الاستثمار في الحلول الموفرة.',
+      en: 'Economic Feasibility Studies: Accurate payback period calculations to demonstrate the return on investment in energy-saving solutions.',
     },
   ],
+
+  images: [
+    {
+      src: '/images/mep/5978737632046943513.jpg',
+      alt: {
+        ar: 'إدارة الطاقة والأنظمة الذكية في المباني',
+        en: 'Building Energy Efficiency & Smart Control',
+      },
+    },
+  ],
+  reverse: true,
+},
+],
 };
 
 export default function MEPService() {
-  return <ServiceDetailView data={mepData} sectionKey="service_mep" />;
+  return <ServiceDetailView data={mepData} />;
 }
