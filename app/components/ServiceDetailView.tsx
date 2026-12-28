@@ -15,6 +15,7 @@ export interface BilingualText {
 export interface ServiceFeature {
   title: BilingualText;
   description: BilingualText;
+  points?: BilingualText[];
   images: Array<{
     src: string;
     alt: BilingualText;
@@ -78,6 +79,32 @@ export default function ServiceDetailView({
                 <p className="text-base md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed">
                   {isAr ? feature.description.ar : feature.description.en}
                 </p>
+                {feature.points && feature.points.length > 0 && (
+                  <ul className="mt-6 space-y-3">
+                    {feature.points.map((point, pointIdx) => (
+                      <li
+                        key={pointIdx}
+                        className="flex items-start gap-2.5 text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed"
+                      >
+                        <svg
+                          className="w-5 h-5 text-primary shrink-0 mt-0.5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2.5"
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                        <span>{isAr ? point.ar : point.en}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               {feature.images.length === 1 ? (
