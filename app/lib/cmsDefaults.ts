@@ -136,7 +136,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsRecord = {
   brand_name_en: 'miyar',
   brand_sub_ar: 'للحلول الهندسية والبرمجية',
   brand_sub_en: 'Engineering & Software Solutions',
-  logo_url: '/icon-192.png',
+  logo_url: '/miyar-logo.jpg',
   logo_path: null,
   hero_image_url: '/paper.webp',
   hero_image_path: null,

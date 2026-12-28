@@ -230,25 +230,20 @@ export default function Home() {
         <div className="h-[72px] flex items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-gray-200/80 dark:border-slate-800">
           <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-10 flex justify-between items-center">
             {/* Brand Logo & Name */}
-            <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-85 group">
-              <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-white ring-2 ring-primary/20 group-hover:ring-primary transition-all">
+            <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-85 group">
+              <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-white ring-2 ring-primary/20 group-hover:ring-primary shadow-sm transition-all">
                 <Image
                   src={logoSrc}
                   alt={t('brandName')}
                   fill
-                  sizes="36px"
+                  sizes="40px"
                   className="object-cover"
                   priority
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="text-xl md:text-2xl font-black text-primary tracking-tight">
-                  {t('brandName')}
-                </span>
-                <span className="text-[10px] text-gray-500 dark:text-gray-400 font-medium leading-none hidden sm:inline">
-                  {t('brandSub')}
-                </span>
-              </div>
+              <span className="text-2xl md:text-[26px] font-black text-primary tracking-tight leading-none">
+                {t('brandName')}
+              </span>
             </Link>
 
             {/* Desktop Navigation Links */}
