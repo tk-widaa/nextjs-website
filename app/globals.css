@@ -35,12 +35,65 @@
   --font-sans: var(--font-cairo);
 }
 
-body {
+html {
   background-color: var(--background);
+}
+
+body {
+  position: relative;
+  background-color: transparent;
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fixed Engineering Blueprint Grid Background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #f4f7fb;
+  background-image:
+    /* Subtle technical rings */
+    radial-gradient(circle at 86% 18%, transparent 118px, rgba(29, 78, 216, 0.055) 119px, transparent 120.5px),
+    radial-gradient(circle at 86% 18%, transparent 196px, rgba(29, 78, 216, 0.04) 197px, transparent 198.5px),
+    radial-gradient(circle at 14% 78%, transparent 138px, rgba(29, 78, 216, 0.05) 139px, transparent 140.5px),
+    radial-gradient(circle at 14% 78%, transparent 230px, rgba(29, 78, 216, 0.032) 231px, transparent 232.5px),
+    /* Major blueprint grid lines */
+    linear-gradient(to right, rgba(30, 64, 175, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.05) 1px, transparent 1px),
+    /* Minor blueprint grid lines */
+    linear-gradient(to right, rgba(30, 64, 175, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 64, 175, 0.025) 1px, transparent 1px),
+    /* Soft blue-gray base gradient */
+    linear-gradient(135deg, #f8fafd 0%, #eef3f9 50%, #f5f8fc 100%);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px,
+    100% 100%;
+}
+
+.dark body::before {
+  background-color: #090d16;
+  background-image:
+    radial-gradient(circle at 86% 18%, transparent 118px, rgba(96, 165, 250, 0.07) 119px, transparent 120.5px),
+    radial-gradient(circle at 86% 18%, transparent 196px, rgba(96, 165, 250, 0.045) 197px, transparent 198.5px),
+    radial-gradient(circle at 14% 78%, transparent 138px, rgba(96, 165, 250, 0.06) 139px, transparent 140.5px),
+    radial-gradient(circle at 14% 78%, transparent 230px, rgba(96, 165, 250, 0.035) 231px, transparent 232.5px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(135deg, #0b1120 0%, #090d16 55%, #0c1424 100%);
 }
 
 /* Smooth Scrolling */
@@ -156,7 +209,7 @@ html.reveal-ready .reveal.is-visible {
   }
 }
 
-/* Unified Page Transition (Fade only so position: fixed navbars never shift) */
+/* Unified Smooth Page Transition (Calm fade for both mobile & desktop) */
 @keyframes pageEnter {
   from {
     opacity: 0;
@@ -167,7 +220,7 @@ html.reveal-ready .reveal.is-visible {
 }
 
 .page-transition-wrapper {
-  animation: pageEnter 0.35s ease-out forwards;
+  animation: pageEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Accessibility: Reduce Motion */
@@ -205,13 +258,13 @@ html.reveal-ready .reveal.is-visible {
   animation: fadeIn 0.4s ease-out forwards;
 }
 
-/* Reveal System */
+/* Reveal System (Gentle slide-up without abrupt mobile jumping) */
 .reveal-element {
   opacity: 0;
-  transform: translateY(32px);
+  transform: translateY(16px);
   transition:
-    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 

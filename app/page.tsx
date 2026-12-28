@@ -7,6 +7,11 @@ import { useApp } from './context/AppContext';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import { ServiceIcon, ServiceBgSvg } from './components/ServiceIcon';
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 export default function Home() {
   const {
     language,
@@ -25,6 +30,11 @@ export default function Home() {
 
   // Mobile Menu State
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // PWA Install State (for Mobile Drawer)
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [showInstallHint, setShowInstallHint] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(false);
 
   // Scroll & UI States
   const [isScrolled, setIsScrolled] = useState(false);
@@ -56,6 +66,44 @@ export default function Home() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(display-mode: standalone)').matches) {
+      setIsInstalled(true);
+    }
+
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+    };
+
+    const handleAppInstalled = () => {
+      setDeferredPrompt(null);
+      setIsInstalled(true);
+      setShowInstallHint(false);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (deferredPrompt) {
+      await deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setDeferredPrompt(null);
+        setIsInstalled(true);
+        setIsMenuOpen(false);
+      }
+      return;
+    }
+    setShowInstallHint((prev) => !prev);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -379,6 +427,28 @@ export default function Home() {
             >
               {t('navRequestService')}
             </Link>
+
+            {!isInstalled && (
+              <div className="mt-3">
+                <button
+                  type="button"
+                  onClick={handleInstallApp}
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-primary/25 bg-blue-50/70 dark:bg-slate-800/80 text-primary dark:text-sky-300 text-sm font-bold hover:bg-primary hover:text-white transition-all cursor-pointer"
+                >
+                  <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>{isAr ? 'تثبيت التطبيق' : 'Install App'}</span>
+                </button>
+                {showInstallHint && (
+                  <p className="mt-2 px-3 py-2 rounded-lg bg-gray-50 dark:bg-slate-800/60 border border-gray-200/70 dark:border-slate-700 text-[11px] leading-relaxed text-gray-600 dark:text-gray-300 text-center">
+                    {isAr
+                      ? 'لتثبيت التطبيق: اضغط على قائمة المتصفح (أو زر المشاركة في iPhone) ثم اختر «إضافة إلى الشاشة الرئيسية».'
+                      : 'To install: open your browser menu (or Share in Safari) and select "Add to Home Screen".'}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Drawer Footer Links */}
@@ -395,25 +465,25 @@ export default function Home() {
       </div>
 
       <main id="main-content" className="pt-[72px] md:pt-[104px]">
-        {/* Hero Section - Fits cleanly above the fold on desktop with Stats Ribbon */}
-        <section className="relative overflow-hidden border-b border-gray-200/60 dark:border-slate-800 bg-[#071a38] flex flex-col md:min-h-[calc(100vh-104px)]">
+        {/* Hero Section - Full screen on mobile and desktop with Stats Ribbon */}
+        <section className="relative overflow-hidden border-b border-gray-200/60 dark:border-slate-800 bg-[#071a38] flex flex-col min-h-[calc(100svh-72px)] md:min-h-[calc(100vh-104px)]">
           {/* Full Background Image */}
-          <div className="relative flex-grow flex items-center px-6 md:px-10 py-10 md:py-10">
+          <div className="relative flex-grow flex items-center px-5 sm:px-6 md:px-10 py-8 md:py-10">
             <div className="absolute inset-0 z-0 overflow-hidden">
               <Image
                 src={heroBgSrc}
                 alt={t('brandName')}
                 fill
-                className="object-cover object-center opacity-70 md:opacity-100"
+                className="object-cover object-center opacity-80 md:opacity-100"
                 sizes="100vw"
                 priority
               />
               {/* Directional Deep-Navy Gradient for crisp text contrast */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071a38]/95 via-[#071a38]/75 to-[#071a38]/35 md:bg-gradient-to-l md:rtl:from-[#071a38]/95 md:rtl:via-[#0a2554]/78 md:rtl:to-transparent md:ltr:bg-gradient-to-r md:ltr:from-[#071a38]/95 md:ltr:via-[#0a2554]/78 md:ltr:to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071a38]/95 via-[#071a38]/70 to-[#071a38]/30 md:bg-gradient-to-l md:rtl:from-[#071a38]/95 md:rtl:via-[#0a2554]/78 md:rtl:to-transparent md:ltr:bg-gradient-to-r md:ltr:from-[#071a38]/95 md:ltr:via-[#0a2554]/78 md:ltr:to-transparent pointer-events-none" />
             </div>
 
             <div className="max-w-7xl mx-auto relative z-10 w-full">
-              <div className="fade-in-up max-w-2xl md:-mt-4">
+              <div className="fade-in-up max-w-2xl md:-mt-4 text-center sm:text-start">
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md text-sky-200 border border-white/20 text-xs font-bold mb-4 shadow-sm">
                   {t('brandName')} — {t('brandSub')}
                 </span>
@@ -421,19 +491,19 @@ export default function Home() {
                   {t('heroTitleStart')}{' '}
                   <span className="block text-sky-400 mt-1">{t('heroTitleHighlight')}</span>
                 </h1>
-                <p className="text-sm sm:text-base md:text-lg text-blue-50/90 mb-6 leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-base md:text-lg text-blue-50/90 mb-7 leading-relaxed max-w-xl mx-auto sm:mx-0">
                   {t('heroDescription')}
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3.5">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-3.5 max-w-xs mx-auto sm:max-w-none sm:mx-0">
                   <Link
                     href="#services"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm md:text-base shadow-lg shadow-blue-900/50 transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 md:py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm md:text-base shadow-lg shadow-blue-900/50 transition-all"
                   >
                     {t('heroCtaSecondary')}
                   </Link>
                   <Link
                     href="#about"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 text-white font-bold text-sm md:text-base border border-white/35 transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 md:py-3 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 text-white font-bold text-sm md:text-base border border-white/35 transition-all"
                   >
                     {t('navAbout')}
                   </Link>
@@ -442,9 +512,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Floating Dark Navy Stats Ribbon (Visible right above the fold on desktop) */}
+          {/* Floating Dark Navy Stats Ribbon (Visible right above the fold on mobile & desktop) */}
           <div id="portfolio" className="relative z-20 bg-[#081d42]/95 backdrop-blur-md border-t border-white/15">
-            <div className="max-w-7xl mx-auto px-6 md:px-10 py-4 md:py-5 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 md:divide-x md:rtl:divide-x-reverse md:divide-white/15">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-3.5 md:py-5 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 md:divide-x md:rtl:divide-x-reverse md:divide-white/15">
               {[
                 { val: t('portfolioStat1Value'), label: t('portfolioStat1Label') },
                 { val: t('portfolioStat2Value'), label: t('portfolioStat2Label') },
@@ -452,7 +522,7 @@ export default function Home() {
                 { val: t('portfolioStat4Value'), label: t('portfolioStat4Label') },
               ].map((stat, idx) => (
                 <div key={idx} className="text-center px-2">
-                  <div className="text-2xl md:text-3xl font-black text-white mb-0.5">{stat.val}</div>
+                  <div className="text-xl sm:text-2xl md:text-3xl font-black text-white mb-0.5">{stat.val}</div>
                   <div className="text-[11px] md:text-xs font-semibold text-blue-200/90">{stat.label}</div>
                 </div>
               ))}
@@ -822,10 +892,25 @@ export default function Home() {
 
           <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs md:text-sm text-gray-400">
             <span>&copy; {new Date().getFullYear()} {t('footerRights')}</span>
-            <div className="flex flex-wrap justify-center gap-5">
+            <div className="flex flex-wrap justify-center items-center gap-5">
               <Link href="#about" className="hover:text-white transition-colors">{t('navAbout')}</Link>
               <Link href="#services" className="hover:text-white transition-colors">{t('navServices')}</Link>
               <Link href="#contact" className="hover:text-white transition-colors">{t('navContact')}</Link>
+              <a
+                href={`https://wa.me/249115830208?text=${encodeURIComponent(
+                  isAr
+                    ? 'السلام عليكم، أحتاج إلى مساعدة من الدعم الفني لمؤسسة معيار.'
+                    : 'Hello, I need assistance from Miyar Technical Support.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+              >
+                <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z" />
+                </svg>
+                <span>{isAr ? 'الدعم الفني' : 'Technical Support'}</span>
+              </a>
               <Link href="/privacy" className="hover:text-white transition-colors">{t('navPrivacy')}</Link>
               <Link href="/terms" className="hover:text-white transition-colors">{t('navTerms')}</Link>
             </div>

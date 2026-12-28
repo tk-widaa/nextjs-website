@@ -10,15 +10,13 @@ export default function MotionProvider() {
 
   useEffect(() => {
     const selector = [
-      'main h1',
-      'main h2',
-      'main h3',
-      'main h4',
-      'main p',
-      'main li',
-      'main article',
-      'main .btn-primary',
-      'main section img',
+      'main section:not(:first-child) h2',
+      'main section:not(:first-child) h3',
+      'main section:not(:first-child) h4',
+      'main section:not(:first-child) p',
+      'main section:not(:first-child) li',
+      'main section:not(:first-child) article',
+      'main section:not(:first-child) img',
       'main #services .grid > a',
       'main #tools .grid > div',
     ].join(', ');
@@ -29,14 +27,13 @@ export default function MotionProvider() {
           if (entry.isIntersecting) {
             entry.target.classList.add('reveal-visible');
           } else {
-            // Remove when leaving viewport so reveal repeats naturally on scroll up/down
             entry.target.classList.remove('reveal-visible');
           }
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -24px 0px',
+        threshold: 0.06,
+        rootMargin: '0px 0px -16px 0px',
       }
     );
 
@@ -44,21 +41,11 @@ export default function MotionProvider() {
       const elements = document.querySelectorAll(selector);
       elements.forEach((element) => {
         element.classList.add('reveal-element');
-
-        if (
-          element.matches(
-            'main #services .grid > a, main #tools .grid > div, main article, main section .grid > div'
-          )
-        ) {
-          const parent = element.parentElement;
-          const cardIndex = parent ? Array.from(parent.children).indexOf(element) : 0;
-          element.classList.add('reveal-card');
-          (element as HTMLElement).style.setProperty(
-            '--reveal-delay',
-            `${Math.min(cardIndex, 5) * 70}ms`
-          );
+        const rect = element.getBoundingClientRect();
+        // Immediately show elements already inside the initial viewport to prevent mobile flash
+        if (rect.top < window.innerHeight * 0.95) {
+          element.classList.add('reveal-visible');
         }
-
         observer.observe(element);
       });
     });
