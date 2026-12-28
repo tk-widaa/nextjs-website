@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useApp } from './context/AppContext';
 import AccessibilityMenu from './components/AccessibilityMenu';
-import InteractiveImage from './components/InteractiveImage';
 import { ServiceIcon, ServiceBgSvg } from './components/ServiceIcon';
 
 export default function Home() {
@@ -18,7 +17,6 @@ export default function Home() {
     settings,
     contacts,
     services,
-    projects,
     tools,
     whatsappUrl,
     mailtoUrl,
@@ -32,9 +30,6 @@ export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
-
-  // Portfolio Filter State
-  const [portfolioFilter, setPortfolioFilter] = useState<string>('all');
 
   // Dynamic Engineering Tools State (keyed by tool.id)
   const [toolInputs, setToolInputs] = useState<Record<string, string>>({});
@@ -97,20 +92,6 @@ export default function Home() {
     setToolResults((prev) => ({ ...prev, [toolId]: result }));
   };
 
-  const handleRequestSimilarProject = (serviceValue: string, projectTitle: string) => {
-    setClientService(serviceValue);
-    setClientDetails(
-      isAr
-        ? `أود الاستفسار عن مشروع مشابه لـ: ${projectTitle}`
-        : `I would like to inquire about a project similar to: ${projectTitle}`
-    );
-    setFormFeedback(null);
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const handleSubmitOrder = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -134,11 +115,6 @@ export default function Home() {
       window.location.href = mailtoUrl(subject, message);
     }
   };
-
-  const filteredPortfolio =
-    portfolioFilter === 'all'
-      ? projects
-      : projects.filter((p) => p.category_key === portfolioFilter);
 
   const visibleContacts = contacts.filter((c) => c.is_visible);
   const socialLinks = visibleContacts.filter((c) => c.type === 'social' && c.url);
@@ -307,31 +283,80 @@ export default function Home() {
         <div onClick={() => setIsMenuOpen(false)} className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
 
         <div
-          className={`absolute top-0 start-0 h-full w-[80%] max-w-sm bg-white dark:bg-slate-900 shadow-2xl pt-24 px-6 transition-transform duration-500 ease-in-out ${
+          className={`absolute top-0 start-0 h-full w-[82%] max-w-sm bg-white/98 dark:bg-slate-900/98 backdrop-blur-xl shadow-2xl pt-24 pb-6 px-5 transition-transform duration-500 ease-in-out ${
             isMenuOpen ? 'translate-x-0' : 'rtl:translate-x-full ltr:-translate-x-full'
-          } border-e border-gray-100 dark:border-slate-800 flex flex-col`}
+          } border-e border-gray-200/80 dark:border-slate-800 flex flex-col justify-between overflow-y-auto`}
         >
-          <div className="flex flex-col divide-y divide-gray-100 dark:divide-slate-800 text-lg font-bold text-gray-800 dark:text-gray-100">
-            <Link href="#about" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
-              {t('navAbout')}
-            </Link>
-            <Link href="#services" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
-              {t('navServices')}
-            </Link>
-            <Link href="#tools" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
-              {t('navTools')}
-            </Link>
-            <Link href="#portfolio" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
-              {t('navPortfolio')}
-            </Link>
-            <Link href="#contact" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
-              {t('navContact')}
+          <div className="flex flex-col">
+            {/* Brand Summary Card */}
+            <div className="flex items-center gap-3 p-3.5 mb-5 rounded-2xl bg-blue-50/70 dark:bg-slate-800/70 border border-blue-100/80 dark:border-slate-700/70">
+              <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-white ring-2 ring-primary/20">
+                <Image
+                  src={logoSrc}
+                  alt={t('brandName')}
+                  fill
+                  sizes="40px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className="text-lg font-black text-primary leading-tight truncate">
+                  {t('brandName')}
+                </span>
+                <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400 truncate">
+                  {t('brandSub')}
+                </span>
+              </div>
+            </div>
+
+            {/* Navigation Links */}
+            <nav className="flex flex-col divide-y divide-gray-100 dark:divide-slate-800/90 text-base font-bold text-gray-800 dark:text-gray-100">
+              {[
+                { href: '#about', label: t('navAbout') },
+                { href: '#services', label: t('navServices') },
+                { href: '#tools', label: t('navTools') },
+                { href: '#portfolio', label: t('navPortfolio') },
+                { href: '#contact', label: t('navContact') },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-3.5 rounded-xl hover:bg-blue-50/70 dark:hover:bg-slate-800/70 hover:text-primary transition-colors group"
+                >
+                  <span>{item.label}</span>
+                  <svg
+                    className="w-4 h-4 text-gray-400 group-hover:text-primary rtl:rotate-180 transition-colors"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </Link>
+              ))}
+            </nav>
+
+            <Link
+              href="#contact"
+              onClick={() => setIsMenuOpen(false)}
+              className="btn-primary mt-6 w-full text-center justify-center py-3.5 text-sm font-bold shadow-lg shadow-primary/25"
+            >
+              {t('navRequestService')}
             </Link>
           </div>
 
-          <Link href="#contact" onClick={() => setIsMenuOpen(false)} className="btn-primary mt-6 w-full text-center py-3">
-            {t('navRequestService')}
-          </Link>
+          {/* Drawer Footer Links */}
+          <div className="pt-5 mt-6 border-t border-gray-100 dark:border-slate-800 flex items-center justify-center gap-4 text-xs font-semibold text-gray-500 dark:text-gray-400">
+            <Link href="/privacy" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors">
+              {t('navPrivacy')}
+            </Link>
+            <span className="text-gray-300 dark:text-slate-700">|</span>
+            <Link href="/terms" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors">
+              {t('navTerms')}
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -564,7 +589,7 @@ export default function Home() {
             </div>
 
             {/* Key Impact Metrics Bar */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {[
                 { val: t('portfolioStat1Value'), label: t('portfolioStat1Label') },
                 { val: t('portfolioStat2Value'), label: t('portfolioStat2Label') },
@@ -581,98 +606,6 @@ export default function Home() {
                   </div>
                 </div>
               ))}
-            </div>
-
-            {/* Filter Tabs */}
-            <div className="flex flex-wrap justify-center gap-2.5 mb-10">
-              {[
-                { key: 'all', label: t('portfolioFilterAll') },
-                { key: 'mep', label: t('portfolioFilterMep') },
-                { key: 'industrial', label: t('portfolioFilterIndustrial') },
-                { key: 'software', label: t('portfolioFilterSoftware') },
-              ].map((tab) => (
-                <button
-                  type="button"
-                  key={tab.key}
-                  onClick={() => setPortfolioFilter(tab.key)}
-                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition-all cursor-pointer ${
-                    portfolioFilter === tab.key
-                      ? 'bg-primary text-white shadow-md shadow-primary/25'
-                      : 'bg-white dark:bg-slate-900 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-slate-800 hover:border-primary'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Case Study Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {filteredPortfolio.map((project) => {
-                const title = isAr ? project.title_ar : project.title_en || project.title_ar;
-                const desc = isAr ? project.description_ar : project.description_en || project.description_ar;
-                const catLabel = isAr ? project.category_label_ar : project.category_label_en || project.category_label_ar;
-                const badge = isAr ? project.metric_badge_ar : project.metric_badge_en || project.metric_badge_ar;
-                return (
-                  <article
-                    key={project.id}
-                    className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-soft hover:shadow-xl border border-gray-200/80 dark:border-slate-800 transition-all duration-300 flex flex-col group"
-                  >
-                    {project.image_url && (
-                      <div className="relative h-56 md:h-64 w-full bg-slate-100 dark:bg-slate-800 border-b border-gray-100 dark:border-slate-800 overflow-hidden">
-                        <InteractiveImage
-                          src={project.image_url}
-                          alt={title}
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                        {catLabel && (
-                          <div className="absolute top-3 start-3 z-20 pointer-events-none px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-sm text-white text-xs font-bold">
-                            {catLabel}
-                          </div>
-                        )}
-                        {badge && (
-                          <div className="absolute top-3 end-3 z-20 pointer-events-none px-3 py-1 rounded-full bg-primary text-white text-xs font-bold shadow-sm">
-                            {badge}
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    <div className="p-6 md:p-7 flex flex-col flex-grow">
-                      <div className="border-primary rtl:border-r-4 rtl:pr-3.5 ltr:border-l-4 ltr:pl-3.5 mb-4">
-                        <h4 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors mb-2">
-                          {title}
-                        </h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                          {desc}
-                        </p>
-                      </div>
-
-                      {project.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mb-6 mt-auto pt-2">
-                          {project.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-2.5 py-1 rounded-md bg-blue-50/70 dark:bg-slate-800 text-primary dark:text-blue-300 text-[11px] font-bold border border-blue-100 dark:border-slate-700"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <button
-                        type="button"
-                        onClick={() => handleRequestSimilarProject(project.service_value, title)}
-                        className="w-full py-2.5 px-4 rounded-xl border border-primary/30 text-primary font-bold text-xs md:text-sm hover:bg-primary hover:text-white transition-all cursor-pointer flex items-center justify-center gap-2"
-                      >
-                        <span>{t('portfolioRequestSimilar')}</span>
-                        <span>{isAr ? '←' : '→'}</span>
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
             </div>
           </div>
         </section>

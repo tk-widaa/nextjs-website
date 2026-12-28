@@ -156,20 +156,18 @@ html.reveal-ready .reveal.is-visible {
   }
 }
 
-/* Unified Page Transition (Enter) */
+/* Unified Page Transition (Fade only so position: fixed navbars never shift) */
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(14px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
 .page-transition-wrapper {
-  animation: pageEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: pageEnter 0.35s ease-out forwards;
 }
 
 /* Accessibility: Reduce Motion */
