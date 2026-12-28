@@ -156,6 +156,23 @@ html.reveal-ready .reveal.is-visible {
   }
 }
 
+/* Unified Page Transition (Enter) */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition-wrapper {
+  animation: pageEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
+}
+
 /* Accessibility: Reduce Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -165,7 +182,9 @@ html.reveal-ready .reveal.is-visible {
   html.reveal-ready .reveal.is-visible,
   .card-hover,
   .btn-primary,
-  .fade-in-up {
+  .fade-in-up,
+  .page-transition-wrapper,
+  .reveal-element {
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
