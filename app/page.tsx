@@ -465,11 +465,21 @@ export default function Home() {
           {/* Full Background Image */}
           <div className="relative flex-grow flex items-center px-5 sm:px-6 md:px-10 py-8 md:py-10">
             <div className="absolute inset-0 z-0 overflow-hidden">
+              {/* Mobile-only Hero Background */}
+              <Image
+                src="/hero-mobile.jpg"
+                alt={t('brandName')}
+                fill
+                className="object-cover object-top md:hidden"
+                sizes="100vw"
+                priority
+              />
+              {/* Desktop Hero Background */}
               <Image
                 src={heroBgSrc}
                 alt={t('brandName')}
                 fill
-                className="object-cover object-center opacity-80 md:opacity-100"
+                className="hidden md:block object-cover object-center"
                 sizes="100vw"
                 priority
               />
