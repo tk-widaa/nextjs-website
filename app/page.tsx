@@ -137,14 +137,50 @@ export default function Home() {
         style={{ width: `${scrollProgress}%` }}
       />
 
-      {/* Top Navigation Bar - Fixed & Steady on Desktop */}
+      {/* Top Navigation Bar - Fixed with Dark Navy Utility Strip */}
       <header
-        className={`fixed top-0 left-0 w-full z-50 h-20 flex items-center transition-colors duration-200 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-200 ${
           isScrolled
-            ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-md border-gray-200/80 dark:border-slate-800'
-            : 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-xs border-gray-100 dark:border-slate-800'
-        } border-b`}
+            ? 'shadow-md'
+            : 'shadow-xs'
+        }`}
       >
+        {/* Top Utility Strip (Desktop) */}
+        <div className="hidden md:block bg-[#0a1f44] text-blue-100 text-xs py-1.5 border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between">
+            <div className="flex items-center gap-2 font-semibold">
+              <svg className="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>
+                {isAr ? 'السودان | معاً نبني مستقبلاً هندسياً أفضل' : 'Sudan | Building a Smarter Engineering Future'}
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+                aria-label="WhatsApp"
+              >
+                WhatsApp
+              </a>
+              <span className="text-white/30">|</span>
+              <a
+                href={mailtoUrl()}
+                className="hover:text-white transition-colors"
+                aria-label="Email"
+              >
+                {t('contactEmailAddress')}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Navbar */}
+        <div className="h-[72px] flex items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-gray-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-10 flex justify-between items-center">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-85 group">
@@ -272,6 +308,7 @@ export default function Home() {
             </button>
           </div>
         </div>
+        </div>
       </header>
 
       {/* Mobile Menu Drawer */}
@@ -360,84 +397,68 @@ export default function Home() {
         </div>
       </div>
 
-      <main id="main-content" className="pt-20 md:pt-20">
-        {/* Hero Section - Full-width building background with bottom-to-top gradient */}
-        <section className="relative overflow-hidden border-b border-gray-100 dark:border-slate-800 min-h-[75vh] md:min-h-[88vh] flex items-end md:items-end px-6 md:px-10 py-14 md:py-20 bg-white dark:bg-slate-900">
-          {/* Full Background Image for both Mobile & Desktop */}
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src={heroBgSrc}
-              alt={t('brandName')}
-              fill
-              className="object-cover object-center opacity-60 dark:opacity-30 md:opacity-100 md:dark:opacity-85"
-              sizes="100vw"
-              priority
-            />
-            {/* Mobile Gradient: solid white/dark at bottom fading to transparent at top */}
-            <div className="md:hidden absolute inset-0 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-slate-900 dark:via-slate-900/85 dark:to-transparent pointer-events-none" />
-            {/* Desktop Gradient: dark at bottom fading to lighter/transparent at top */}
-            <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-slate-900/15 pointer-events-none" />
-          </div>
-
-          <div className="max-w-7xl mx-auto relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-            <div className="fade-in-up lg:col-span-7">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 md:bg-white/15 md:backdrop-blur-md text-primary md:text-blue-200 border border-primary/20 md:border-white/25 text-xs font-bold mb-5 shadow-sm">
-                {t('brandName')} — {t('brandSub')}
-              </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white md:text-white leading-[1.22] mb-5">
-                {t('heroTitleStart')}{' '}
-                <span className="text-primary md:text-blue-400">{t('heroTitleHighlight')}</span>
-              </h1>
-              <p className="text-base md:text-xl text-gray-700 dark:text-gray-300 md:text-gray-200 mb-8 leading-relaxed max-w-2xl">
-                {t('heroDescription')}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3.5">
-                <Link
-                  href="#contact"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-sm md:text-base shadow-lg shadow-primary/30 border border-blue-400/30 transition-all"
-                >
-                  {t('heroCtaPrimary')}
-                </Link>
-                <Link
-                  href="#services"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-white/80 dark:bg-slate-800/80 md:bg-white/12 md:backdrop-blur-md hover:bg-primary/5 md:hover:bg-white/20 text-primary md:text-white font-bold text-sm md:text-base border border-primary/30 md:border-white/30 transition-all shadow-sm"
-                >
-                  {t('heroCtaSecondary')}
-                </Link>
-              </div>
+      <main id="main-content" className="pt-[72px] md:pt-[104px]">
+        {/* Hero Section - Deep Navy Directional Overlay & Floating Stats Ribbon */}
+        <section className="relative overflow-hidden border-b border-gray-200/60 dark:border-slate-800 bg-[#071a38]">
+          {/* Full Background Image */}
+          <div className="relative min-h-[70vh] md:min-h-[78vh] flex items-center px-6 md:px-10 py-14 md:py-20">
+            <div className="absolute inset-0 z-0 overflow-hidden">
+              <Image
+                src={heroBgSrc}
+                alt={t('brandName')}
+                fill
+                className="object-cover object-center opacity-70 md:opacity-100"
+                sizes="100vw"
+                priority
+              />
+              {/* Directional Deep-Navy Gradient for crisp text contrast */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071a38]/95 via-[#071a38]/75 to-[#071a38]/40 md:bg-gradient-to-l md:rtl:from-[#071a38]/95 md:rtl:via-[#0a2554]/80 md:rtl:to-transparent md:ltr:bg-gradient-to-r md:ltr:from-[#071a38]/95 md:ltr:via-[#0a2554]/80 md:ltr:to-transparent pointer-events-none" />
             </div>
 
-            {/* Desktop Institutional Strength Glass Panel */}
-            <div className="hidden lg:block lg:col-span-5 fade-in-up delay-200">
-              <div className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-6 shadow-2xl">
-                <p className="text-xs font-bold text-blue-200 uppercase tracking-widest mb-4">
-                  {isAr ? 'مؤشرات القوة والاعتمادية' : 'Strength & Reliability'}
+            <div className="max-w-7xl mx-auto relative z-10 w-full">
+              <div className="fade-in-up max-w-2xl">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md text-sky-200 border border-white/20 text-xs font-bold mb-6 shadow-sm">
+                  {t('brandName')} — {t('brandSub')}
+                </span>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.2] mb-5">
+                  {t('heroTitleStart')}{' '}
+                  <span className="block text-sky-400 mt-1">{t('heroTitleHighlight')}</span>
+                </h1>
+                <p className="text-base md:text-lg text-blue-50/90 mb-8 leading-relaxed max-w-xl">
+                  {t('heroDescription')}
                 </p>
-                <div className="grid grid-cols-2 gap-3.5">
-                  {[
-                    { value: t('portfolioStat1Value'), label: t('portfolioStat1Label') },
-                    { value: t('portfolioStat2Value'), label: t('portfolioStat2Label') },
-                    { value: '7+', label: isAr ? 'تخصصات هندسية وبرمجية' : 'Engineering & Tech Disciplines' },
-                    { value: t('portfolioStat4Value'), label: t('portfolioStat4Label') },
-                  ].map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-2xl bg-slate-950/35 border border-white/15 p-4"
-                    >
-                      <div className="text-2xl font-black text-white mb-1">{item.value}</div>
-                      <div className="text-[11px] font-semibold text-gray-200 leading-snug">
-                        {item.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 pt-4 border-t border-white/15 flex flex-wrap gap-2 text-[11px] font-bold text-blue-100">
-                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">ASHRAE</span>
-                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">NFPA</span>
-                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">ELV &amp; Power</span>
-                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Next.js</span>
+                <div className="flex flex-col sm:flex-row gap-3.5">
+                  <Link
+                    href="#services"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm md:text-base shadow-lg shadow-blue-900/50 transition-all"
+                  >
+                    {t('heroCtaSecondary')}
+                  </Link>
+                  <Link
+                    href="#about"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 text-white font-bold text-sm md:text-base border border-white/35 transition-all"
+                  >
+                    {t('navAbout')}
+                  </Link>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Floating Dark Navy Stats Ribbon */}
+          <div className="relative z-20 bg-[#081d42]/95 backdrop-blur-md border-t border-white/15">
+            <div className="max-w-7xl mx-auto px-6 md:px-10 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 md:divide-x md:rtl:divide-x-reverse md:divide-white/15">
+              {[
+                { val: t('portfolioStat1Value'), label: t('portfolioStat1Label') },
+                { val: t('portfolioStat2Value'), label: t('portfolioStat2Label') },
+                { val: '+7', label: isAr ? 'سنوات من الخبرة' : 'Years of Experience' },
+                { val: t('portfolioStat4Value'), label: t('portfolioStat4Label') },
+              ].map((stat, idx) => (
+                <div key={idx} className="text-center px-2">
+                  <div className="text-2xl md:text-3xl font-black text-white mb-1">{stat.val}</div>
+                  <div className="text-xs font-semibold text-blue-200/90">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
