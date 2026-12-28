@@ -526,6 +526,22 @@ export const DEFAULT_SERVICES: ServiceRecord[] = [
     is_visible: true,
   },
   {
+    id: 'default-electrical',
+    slug: 'electrical',
+    title_ar: 'هندسة الكهرباء',
+    title_en: 'Electrical Engineering',
+    description_ar:
+      'تصميم الأنظمة الكهربائية للمباني، أنظمة التيار الخفيف (ELV)، الأنظمة الصناعية، الطاقة البديلة، ودراسات وتحليل الشبكات الكهربائية.',
+    description_en:
+      'Building electrical design, ELV systems, industrial power systems, renewable energy, and electrical engineering studies.',
+    icon_key: 'electrical',
+    href: '/services/electrical',
+    image_url: null,
+    image_path: null,
+    sort_order: 6,
+    is_visible: true,
+  },
+  {
     id: 'default-software',
     slug: 'software',
     title_ar: 'تطوير و تصميم مواقع الويب',
@@ -538,7 +554,7 @@ export const DEFAULT_SERVICES: ServiceRecord[] = [
     href: '/services/software',
     image_url: '/images/Profile/Software.jpg',
     image_path: null,
-    sort_order: 6,
+    sort_order: 7,
     is_visible: true,
   },
 ];

@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { useApp } from '../../context/AppContext';
 import ServiceNav from '../../components/ServiceNav';
 import SiteFooter from '../../components/SiteFooter';
-import { fetchSiteItemsBySection, SiteItem } from '../../lib/supabase';
 
 interface WebsiteService {
   id: number;
@@ -222,17 +221,6 @@ export default function SoftwareServicesPage() {
 
   const [selectedKey, setSelectedKey] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [dbWebsites, setDbWebsites] = useState<SiteItem[]>([]);
-
-  useEffect(() => {
-    let active = true;
-    fetchSiteItemsBySection('software_websites').then((rows) => {
-      if (active) setDbWebsites(rows);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
   const [pendingOrder, setPendingOrder] = useState<{
     title: { ar: string; en: string };
     msg: { ar: string; en: string };
@@ -406,64 +394,7 @@ export default function SoftwareServicesPage() {
           </div>
 
           {/* Cards Grid */}
-          {dbWebsites.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {dbWebsites
-                .filter((item) => {
-                  const q = searchQuery.toLowerCase();
-                  return (
-                    item.title.toLowerCase().includes(q) ||
-                    (item.description || '').toLowerCase().includes(q)
-                  );
-                })
-                .map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-soft hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group"
-                  >
-                    {item.image_url && (
-                      <div className="relative h-52 w-full overflow-hidden bg-slate-50 dark:bg-slate-800/50 border-b border-gray-100 dark:border-slate-800">
-                        <Image
-                          src={item.image_url}
-                          alt={item.title}
-                          fill
-                          loading="lazy"
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="object-contain p-3 group-hover:scale-105 transition-transform duration-500 select-none"
-                        />
-                      </div>
-                    )}
-                    <div className="p-6 flex flex-col flex-grow">
-                      <div className="border-primary rtl:border-r-4 rtl:pr-3 ltr:border-l-4 ltr:pl-3 mb-6">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors">
-                          {item.title}
-                        </h3>
-                        {item.description && (
-                          <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mt-1">
-                            {item.description}
-                          </p>
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleOrderClick(
-                            {
-                              ar: `السلام عليكم، أود طلب تصميم وبرمجة: ${item.title} من مؤسسة معيار.`,
-                              en: `Hello, I would like to request: ${item.title} from miyar.`,
-                            },
-                            { ar: item.title, en: item.title }
-                          )
-                        }
-                        className="mt-auto w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md hover:shadow-emerald-600/25 transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer active:scale-98"
-                      >
-                        <span>{isAr ? 'اطلب هذا الموقع' : 'Request this website'}</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
-            </div>
-          ) : filteredServices.length === 0 ? (
+          {filteredServices.length === 0 ? (
             <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800">
               <svg className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

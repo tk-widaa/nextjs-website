@@ -1,8 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { supabase } from '../lib/supabase';
-import { sanitizeDigits } from '../lib/cmsValidation';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import {
   DEFAULT_SITE_SETTINGS,
   DEFAULT_SITE_CONTENTS,
@@ -41,15 +39,12 @@ interface AppContextType {
   resetAccessibility: () => void;
   t: (key: string) => string;
 
-  // Dynamic CMS Data
   settings: SiteSettingsRecord;
   contacts: ContactInfoRecord[];
   services: ServiceRecord[];
   projects: ProjectRecord[];
   tools: EngineeringToolRecord[];
-  refreshCmsData: () => Promise<void>;
 
-  // Dynamic Contact Helpers (propagates instantly across the whole site)
   whatsappNumber: string;
   whatsappUrl: (message?: string) => string;
   emailAddress: string;
@@ -63,7 +58,6 @@ const staticUiTranslations: Record<string, Record<Language, string>> = {
   navServices: { ar: 'خدماتنا', en: 'Services' },
   navTools: { ar: 'أدوات هندسية', en: 'Engineering Tools' },
   navPortfolio: { ar: 'سجل الإنجازات', en: 'Track Record' },
-  navComments: { ar: 'آراء العملاء', en: 'Testimonials' },
   navContact: { ar: 'تواصل معنا', en: 'Contact' },
   navRequestService: { ar: 'اطلب خدمة', en: 'Request Service' },
   navHome: { ar: 'الرئيسية', en: 'Home' },
@@ -133,6 +127,10 @@ DEFAULT_SITE_CONTENTS.forEach((item) => {
   defaultContentsMap[item.key] = item;
 });
 
+function sanitizeDigits(raw: string): string {
+  return raw.replace(/[^\d]/g, '');
+}
+
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -140,13 +138,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light');
   const [a11y, setA11y] = useState<AccessibilitySettings>(defaultA11y);
 
-  // CMS States initialized safely with defaults
-  const [settings, setSettings] = useState<SiteSettingsRecord>(DEFAULT_SITE_SETTINGS);
-  const [contentsMap, setContentsMap] = useState<Record<string, SiteContentRecord>>(defaultContentsMap);
-  const [contacts, setContacts] = useState<ContactInfoRecord[]>(DEFAULT_CONTACT_INFO);
-  const [services, setServices] = useState<ServiceRecord[]>(DEFAULT_SERVICES);
-  const [projects, setProjects] = useState<ProjectRecord[]>(DEFAULT_PROJECTS);
-  const [tools, setTools] = useState<EngineeringToolRecord[]>(DEFAULT_ENGINEERING_TOOLS);
+  const settings = DEFAULT_SITE_SETTINGS;
+  const contacts = DEFAULT_CONTACT_INFO;
+  const services = DEFAULT_SERVICES;
+  const projects = DEFAULT_PROJECTS;
+  const tools = DEFAULT_ENGINEERING_TOOLS;
 
   const applyTheme = (t: Theme) => {
     const root = document.documentElement;
@@ -171,78 +167,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     root.classList.toggle('large-text', s.largeText);
     root.classList.toggle('reduced-motion', s.reducedMotion);
   };
-
-  const refreshCmsData = useCallback(async () => {
-    if (!supabase) return;
-    try {
-      const [settingsRes, contentsRes, contactsRes, servicesRes, projectsRes, toolsRes] =
-        await Promise.all([
-          supabase.from('site_settings').select('*').eq('id', 'main').maybeSingle(),
-          supabase.from('site_contents').select('*'),
-          supabase
-            .from('contact_info')
-            .select('*')
-            .eq('is_visible', true)
-            .order('sort_order', { ascending: true }),
-          supabase
-            .from('services')
-            .select('*')
-            .eq('is_visible', true)
-            .order('sort_order', { ascending: true }),
-          supabase
-            .from('projects')
-            .select('*')
-            .eq('is_visible', true)
-            .order('sort_order', { ascending: true }),
-          supabase
-            .from('engineering_tools')
-            .select('*')
-            .eq('is_visible', true)
-            .order('sort_order', { ascending: true }),
-        ]);
-
-      if (!settingsRes.error && settingsRes.data) {
-        const merged = { ...DEFAULT_SITE_SETTINGS, ...(settingsRes.data as SiteSettingsRecord) };
-        setSettings(merged);
-        if (!localStorage.getItem('site_lang') && (merged.default_language === 'en' || merged.default_language === 'ar')) {
-          setLanguageState(merged.default_language);
-          applyLanguage(merged.default_language);
-        }
-      }
-
-      if (!contentsRes.error && contentsRes.data && contentsRes.data.length > 0) {
-        const nextMap: Record<string, SiteContentRecord> = { ...defaultContentsMap };
-        (contentsRes.data as SiteContentRecord[]).forEach((row) => {
-          nextMap[row.key] = row;
-        });
-        setContentsMap(nextMap);
-      }
-
-      if (!contactsRes.error && contactsRes.data && contactsRes.data.length > 0) {
-        setContacts(contactsRes.data as ContactInfoRecord[]);
-      }
-
-      if (!servicesRes.error && servicesRes.data && servicesRes.data.length > 0) {
-        setServices(servicesRes.data as ServiceRecord[]);
-      }
-
-      if (!projectsRes.error && projectsRes.data && projectsRes.data.length > 0) {
-        setProjects(
-          (projectsRes.data as ProjectRecord[]).map((p) => ({
-            ...p,
-            tags: Array.isArray(p.tags) ? p.tags : [],
-            gallery_urls: Array.isArray(p.gallery_urls) ? p.gallery_urls : [],
-          }))
-        );
-      }
-
-      if (!toolsRes.error && toolsRes.data && toolsRes.data.length > 0) {
-        setTools(toolsRes.data as EngineeringToolRecord[]);
-      }
-    } catch {
-      // Safe fallback to defaults if tables are not yet migrated
-    }
-  }, []);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('site_theme') as Theme | null;
@@ -279,9 +203,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         applyAccessibility(defaultA11y);
       }
     }
-
-    refreshCmsData();
-  }, [refreshCmsData]);
+  }, []);
 
   const updateA11y = (next: AccessibilitySettings) => {
     setA11y(next);
@@ -316,7 +238,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setTheme(nextTheme);
   };
 
-  // Dynamic contact helpers driven by contact_info table
   const whatsappItem = contacts.find((c) => c.type === 'whatsapp' && c.is_visible);
   const emailItem = contacts.find((c) => c.type === 'email' && c.is_visible);
   const hoursItem = contacts.find((c) => c.type === 'hours' && c.is_visible);
@@ -358,16 +279,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return workingHours;
     }
 
-    const dynamicEntry = contentsMap[key];
-    if (dynamicEntry) {
-      const val = language === 'ar' ? dynamicEntry.value_ar : dynamicEntry.value_en;
+    const staticEntry = defaultContentsMap[key];
+    if (staticEntry) {
+      const val = language === 'ar' ? staticEntry.value_ar : staticEntry.value_en;
       if (val && val.trim()) return val;
-      return dynamicEntry.value_ar || dynamicEntry.value_en || key;
+      return staticEntry.value_ar || staticEntry.value_en || key;
     }
 
-    const staticEntry = staticUiTranslations[key];
-    if (staticEntry) {
-      return staticEntry[language] || staticEntry.ar || key;
+    const uiEntry = staticUiTranslations[key];
+    if (uiEntry) {
+      return uiEntry[language] || uiEntry.ar || key;
     }
 
     return key;
@@ -393,7 +314,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         services,
         projects,
         tools,
-        refreshCmsData,
         whatsappNumber,
         whatsappUrl,
         emailAddress,

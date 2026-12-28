@@ -5,7 +5,6 @@ import { AppProvider } from "./context/AppContext";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "./lib/site";
 import InstallAppBanner from "./components/InstallAppBanner";
-import VisitTracker from "./components/VisitTracker";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -110,7 +109,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AppProvider>
-          <VisitTracker />
           {children}
           <InstallAppBanner />
         </AppProvider>

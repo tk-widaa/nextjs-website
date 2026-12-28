@@ -33,6 +33,12 @@ export function ServiceIcon({ iconKey }: { iconKey: string }) {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
         </svg>
       );
+    case 'electrical':
+      return (
+        <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" />
+        </svg>
+      );
     case 'software':
     default:
       return (
@@ -90,6 +96,13 @@ export function ServiceBgSvg({ iconKey }: { iconKey: string }) {
           <circle cx="110" cy="60" r="24" strokeWidth="1.5" strokeDasharray="4 4" />
         </svg>
       );
+    case 'electrical':
+      return (
+        <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" className="w-full h-full">
+          <path d="M92 18L42 90h38l-12 52 50-72H80l12-52z" strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="95" cy="95" r="50" strokeWidth="1.5" strokeDasharray="4 4" />
+        </svg>
+      );
     case 'software':
     default:
       return (
@@ -112,5 +125,6 @@ export const SERVICE_ICON_OPTIONS = [
   { key: 'parts', label: 'مكعب / أجزاء مخصصة' },
   { key: 'consulting', label: 'استشارات / جودة' },
   { key: 'maintenance', label: 'صيانة / تشغيل' },
+  { key: 'electrical', label: 'كهرباء / طاقة' },
   { key: 'software', label: 'برمجة / مواقع ويب' },
 ];

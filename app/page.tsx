@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { useApp } from './context/AppContext';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import InteractiveImage from './components/InteractiveImage';
-import CommentsSection from './components/CommentsSection';
 import { ServiceIcon, ServiceBgSvg } from './components/ServiceIcon';
 
 export default function Home() {
@@ -237,9 +236,6 @@ export default function Home() {
             <Link href="#portfolio" className="px-3 py-1.5 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-primary hover:bg-gray-100/70 dark:hover:bg-slate-800/70 transition-all">
               {t('navPortfolio')}
             </Link>
-            <Link href="#comments" className="px-3 py-1.5 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-primary hover:bg-gray-100/70 dark:hover:bg-slate-800/70 transition-all">
-              {t('navComments')}
-            </Link>
             <Link href="#contact" className="px-3 py-1.5 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-primary hover:bg-gray-100/70 dark:hover:bg-slate-800/70 transition-all">
               {t('navContact')}
             </Link>
@@ -357,9 +353,6 @@ export default function Home() {
             </Link>
             <Link href="#portfolio" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
               {t('navPortfolio')}
-            </Link>
-            <Link href="#comments" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
-              {t('navComments')}
             </Link>
             <Link href="#contact" onClick={() => setIsMenuOpen(false)} className="hover:text-primary transition-colors py-3.5">
               {t('navContact')}
@@ -722,9 +715,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* Visitor Comments & Testimonials (Moderated) */}
-        <CommentsSection />
 
         {/* Dynamic Contact Section */}
         <section id="contact" className="py-20 bg-slate-900 dark:bg-black text-white px-6 md:px-10 border-t border-slate-800">
