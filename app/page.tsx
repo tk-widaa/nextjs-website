@@ -335,33 +335,35 @@ export default function Home() {
         </div>
       </div>
 
-      <main id="main-content" className="pt-24 md:pt-28">
-        {/* Hero Section */}
-        <section className="px-6 md:px-10 py-16 md:py-28 border-b border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden relative min-h-[70vh] flex items-center">
-          <div className="absolute md:hidden inset-0 z-0 overflow-hidden">
+      <main id="main-content" className="pt-20 md:pt-20">
+        {/* Hero Section - Full-width building background with bottom-to-top gradient */}
+        <section className="relative overflow-hidden border-b border-gray-100 dark:border-slate-800 min-h-[75vh] md:min-h-[88vh] flex items-end md:items-end px-6 md:px-10 py-14 md:py-20 bg-white dark:bg-slate-900">
+          {/* Full Background Image for both Mobile & Desktop */}
+          <div className="absolute inset-0 z-0 overflow-hidden">
             <Image
               src={heroBgSrc}
-              alt="Background"
+              alt={t('brandName')}
               fill
-              className="object-cover opacity-60 dark:opacity-20"
+              className="object-cover object-center opacity-60 dark:opacity-30 md:opacity-100 md:dark:opacity-85"
               sizes="100vw"
               priority
             />
-            {/* 
-              تدرج لوني أبيض مخصص لشاشات الجوال:
-              - يبدأ باللون الأبيض الكثيف (الغامق) من الأسفل حيث تتركز النصوص والأزرار.
-              - يتدرج صعوداً إلى اللون الفاتح والشفاف في الأعلى.
-            */}
-            <div className="absolute inset-0 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-slate-900 dark:via-slate-900/85 dark:to-transparent pointer-events-none" />
+            {/* Mobile Gradient: solid white/dark at bottom fading to transparent at top */}
+            <div className="md:hidden absolute inset-0 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-slate-900 dark:via-slate-900/85 dark:to-transparent pointer-events-none" />
+            {/* Desktop Gradient: dark at bottom fading to lighter/transparent at top */}
+            <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-slate-900/15 pointer-events-none" />
           </div>
 
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10 w-full">
-            <div className="fade-in-up">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-[1.25] mb-6">
+          <div className="max-w-7xl mx-auto relative z-10 w-full">
+            <div className="fade-in-up max-w-3xl">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 md:bg-white/15 md:backdrop-blur-md text-primary md:text-blue-200 border border-primary/20 md:border-white/20 text-xs font-bold mb-5">
+                {t('brandName')} — {t('brandSub')}
+              </span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white md:text-white leading-[1.25] mb-5">
                 {t('heroTitleStart')}{' '}
-                <span className="text-primary">{t('heroTitleHighlight')}</span>
+                <span className="text-primary md:text-blue-400">{t('heroTitleHighlight')}</span>
               </h1>
-              <p className="text-base md:text-xl text-gray-700 dark:text-gray-300 mb-8 leading-relaxed max-w-xl">
+              <p className="text-base md:text-xl text-gray-700 dark:text-gray-300 md:text-gray-200 mb-8 leading-relaxed max-w-2xl">
                 {t('heroDescription')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -370,22 +372,11 @@ export default function Home() {
                 </Link>
                 <Link
                   href="#services"
-                  className="px-6 py-3.5 border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors text-base md:text-lg inline-flex items-center justify-center"
+                  className="px-6 py-3.5 border-2 border-primary md:border-white/70 text-primary md:text-white font-bold rounded-lg hover:bg-primary/5 dark:hover:bg-primary/10 md:hover:bg-white/15 transition-colors text-base md:text-lg inline-flex items-center justify-center"
                 >
                   {t('heroCtaSecondary')}
                 </Link>
               </div>
-            </div>
-
-            <div className="hidden md:block relative h-[460px] w-full fade-in-up delay-200">
-              <Image
-                src={heroBgSrc}
-                alt={t('brandName')}
-                fill
-                className="object-cover rounded-2xl shadow-xl border border-gray-100 dark:border-slate-800"
-                sizes="50vw"
-                priority
-              />
             </div>
           </div>
         </section>

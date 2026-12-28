@@ -174,10 +174,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setThemeState(savedTheme);
       applyTheme(savedTheme);
     } else {
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const initialTheme = prefersDark ? 'dark' : 'light';
-      setThemeState(initialTheme);
-      applyTheme(initialTheme);
+      setThemeState('light');
+      applyTheme('light');
     }
 
     const savedLang = localStorage.getItem('site_lang') as Language | null;
