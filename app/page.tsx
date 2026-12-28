@@ -161,15 +161,15 @@ export default function Home() {
         style={{ width: `${scrollProgress}%` }}
       />
 
-      {/* Top Navigation Bar */}
+      {/* Top Navigation Bar - Fixed & Steady on Desktop */}
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 h-20 flex items-center transition-colors duration-200 ${
           isScrolled
-            ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-md py-3'
-            : 'bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm py-4'
-        } border-b border-gray-100 dark:border-slate-800`}
+            ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-md border-gray-200/80 dark:border-slate-800'
+            : 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-xs border-gray-100 dark:border-slate-800'
+        } border-b`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-10 flex justify-between items-center">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-85 group">
             <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-white ring-2 ring-primary/20 group-hover:ring-primary transition-all">

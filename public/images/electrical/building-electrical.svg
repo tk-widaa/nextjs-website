@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" rx="24" fill="#0f172a"/>
+  <rect x="40" y="40" width="720" height="480" rx="16" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M120 420h560M120 140h560M200 100v360M400 100v360M600 100v360" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="170" y="170" width="170" height="220" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/>
+  <rect x="195" y="200" width="120" height="28" rx="6" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+  <circle cx="215" cy="214" r="6" fill="#22c55e"/>
+  <circle cx="240" cy="214" r="6" fill="#3b82f6"/>
+  <circle cx="265" cy="214" r="6" fill="#f59e0b"/>
+  <rect x="195" y="250" width="28" height="105" rx="4" fill="#334155"/>
+  <rect x="235" y="250" width="28" height="105" rx="4" fill="#334155"/>
+  <rect x="275" y="250" width="28" height="105" rx="4" fill="#334155"/>
+  <path d="M340 280h120l40-60h110" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M340 310h150l30 50h90" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="630" cy="220" r="34" fill="#1d4ed8" fill-opacity="0.25" stroke="#60a5fa" stroke-width="3"/>
+  <path d="M636 196l-20 28h16l-4 22 20-28h-16l4-22z" fill="#60a5fa"/>
+  <rect x="595" y="330" width="70" height="60" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="618" cy="360" r="7" fill="#38bdf8"/>
+  <circle cx="642" cy="360" r="7" fill="#38bdf8"/>
+  <text x="400" y="485" text-anchor="middle" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="22" font-weight="bold">Building Electrical Systems Design</text>
+</svg>

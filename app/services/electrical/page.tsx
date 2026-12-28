@@ -34,7 +34,12 @@ const electricalData: ServicePageData = {
         ar: 'إعداد التصميمات والمخططات التنفيذية للإنارة ومقابس القوى ولوحات التوزيع الكهربائية وحساب الأحمال ومقاطع الكابلات وأنظمة التأريض والحماية من الصواعق، بما يضمن التشغيل الآمن وتقليل الفواقد الكهربائية.',
         en: 'Complete electrical design for lighting, power outlets, distribution boards, load schedules, cable sizing, earthing, and lightning protection ensuring safe operation and low energy losses.',
       },
-      images: [],
+      images: [
+        {
+          src: '/images/electrical/building-electrical.svg',
+          alt: { ar: 'تصميم الأنظمة الكهربائية للمباني', en: 'Building Electrical Systems Design' },
+        },
+      ],
       reverse: false,
     },
     {
@@ -46,7 +51,12 @@ const electricalData: ServicePageData = {
         ar: 'تصميم متكامل لأنظمة كاميرات المراقبة (CCTV)، شبكات البيانات والاتصالات (Data & Telecom)، إنذار الحريق، أنظمة الدخول والتحكم (Access Control)، والأنظمة الصوتية والإذاعة الداخلية.',
         en: 'Integrated design for CCTV surveillance, structured data and telecom networks, fire alarm systems, access control, and public address audio systems.',
       },
-      images: [],
+      images: [
+        {
+          src: '/images/electrical/elv-systems.svg',
+          alt: { ar: 'تصميم أنظمة التيار الخفيف ELV', en: 'ELV Systems Integration' },
+        },
+      ],
       reverse: true,
     },
     {
@@ -58,7 +68,12 @@ const electricalData: ServicePageData = {
         ar: 'هندسة وتصميم شبكات التغذية للمصانع وخطوط الإنتاج، لوحات التحكم والمحركات (MCC)، أنظمة تصحيح معامل القدرة، وحماية المعدات الثقيلة لضمان استمرارية التشغيل بأعلى كفاءة.',
         en: 'Power distribution design for factories and production lines, Motor Control Centers (MCC), power factor correction panels, and heavy equipment protection for continuous uptime.',
       },
-      images: [],
+      images: [
+        {
+          src: '/images/electrical/industrial-electrical.svg',
+          alt: { ar: 'تصميم الأنظمة الكهربائية الصناعية', en: 'Industrial Electrical & MCC Design' },
+        },
+      ],
       reverse: false,
     },
     {
@@ -70,7 +85,12 @@ const electricalData: ServicePageData = {
         ar: 'دراسة وتصميم منظومات الطاقة الشمسية (On-Grid / Off-Grid / Hybrid) وحساب سعات الألواح والعواكس والبطاريات لتحقيق استقلالية واستدامة في الطاقة وخفض تكاليف التشغيل.',
         en: 'Sizing and engineering of solar PV systems (On-Grid, Off-Grid, and Hybrid), including panels, inverters, and battery storage for sustainable power and lower operating costs.',
       },
-      images: [],
+      images: [
+        {
+          src: '/images/electrical/renewable-energy.svg',
+          alt: { ar: 'تصميم أنظمة الطاقة البديلة والشمسية', en: 'Renewable & Solar PV Systems' },
+        },
+      ],
       reverse: true,
     },
     {
@@ -82,7 +102,12 @@ const electricalData: ServicePageData = {
         ar: 'إجراء دراسات تيار القصر (Short Circuit)، هبوط الجهد (Voltage Drop)، تنسيق الحماية (Protection Coordination)، وتدقيق كفاءة الطاقة لرفع موثوقية الشبكة ومنع الأعطال المفاجئة.',
         en: 'Comprehensive short-circuit calculations, voltage drop analysis, protection coordination, and energy audits to improve network reliability and prevent unplanned outages.',
       },
-      images: [],
+      images: [
+        {
+          src: '/images/electrical/electrical-studies.svg',
+          alt: { ar: 'دراسات وتحليل الأنظمة الكهربائية', en: 'Electrical Engineering Studies' },
+        },
+      ],
       reverse: false,
     },
   ],
