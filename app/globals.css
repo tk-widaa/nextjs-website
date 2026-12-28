@@ -209,7 +209,7 @@ html.reveal-ready .reveal.is-visible {
   }
 }
 
-/* Elegant Soft Blur-Fade Page Transition */
+/* Elegant Soft Blur-Fade Page Transition (clears containing block after end so fixed modals center properly) */
 @keyframes pageEnter {
   from {
     opacity: 0;
@@ -219,13 +219,12 @@ html.reveal-ready .reveal.is-visible {
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
+    filter: none;
   }
 }
 
 .page-transition-wrapper {
-  will-change: opacity, transform, filter;
-  animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Accessibility: Reduce Motion */
