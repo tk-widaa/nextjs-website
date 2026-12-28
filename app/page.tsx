@@ -379,28 +379,64 @@ export default function Home() {
             <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-slate-900/15 pointer-events-none" />
           </div>
 
-          <div className="max-w-7xl mx-auto relative z-10 w-full">
-            <div className="fade-in-up max-w-3xl">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 md:bg-white/15 md:backdrop-blur-md text-primary md:text-blue-200 border border-primary/20 md:border-white/20 text-xs font-bold mb-5">
+          <div className="max-w-7xl mx-auto relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div className="fade-in-up lg:col-span-7">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 md:bg-white/15 md:backdrop-blur-md text-primary md:text-blue-200 border border-primary/20 md:border-white/25 text-xs font-bold mb-5 shadow-sm">
                 {t('brandName')} — {t('brandSub')}
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white md:text-white leading-[1.25] mb-5">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white md:text-white leading-[1.22] mb-5">
                 {t('heroTitleStart')}{' '}
                 <span className="text-primary md:text-blue-400">{t('heroTitleHighlight')}</span>
               </h1>
               <p className="text-base md:text-xl text-gray-700 dark:text-gray-300 md:text-gray-200 mb-8 leading-relaxed max-w-2xl">
                 {t('heroDescription')}
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="#contact" className="btn-primary text-base md:text-lg px-8 py-3.5">
+              <div className="flex flex-col sm:flex-row gap-3.5">
+                <Link
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-sm md:text-base shadow-lg shadow-primary/30 border border-blue-400/30 transition-all"
+                >
                   {t('heroCtaPrimary')}
                 </Link>
                 <Link
                   href="#services"
-                  className="px-6 py-3.5 border-2 border-primary md:border-white/70 text-primary md:text-white font-bold rounded-lg hover:bg-primary/5 dark:hover:bg-primary/10 md:hover:bg-white/15 transition-colors text-base md:text-lg inline-flex items-center justify-center"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-white/80 dark:bg-slate-800/80 md:bg-white/12 md:backdrop-blur-md hover:bg-primary/5 md:hover:bg-white/20 text-primary md:text-white font-bold text-sm md:text-base border border-primary/30 md:border-white/30 transition-all shadow-sm"
                 >
                   {t('heroCtaSecondary')}
                 </Link>
+              </div>
+            </div>
+
+            {/* Desktop Institutional Strength Glass Panel */}
+            <div className="hidden lg:block lg:col-span-5 fade-in-up delay-200">
+              <div className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-6 shadow-2xl">
+                <p className="text-xs font-bold text-blue-200 uppercase tracking-widest mb-4">
+                  {isAr ? 'مؤشرات القوة والاعتمادية' : 'Strength & Reliability'}
+                </p>
+                <div className="grid grid-cols-2 gap-3.5">
+                  {[
+                    { value: t('portfolioStat1Value'), label: t('portfolioStat1Label') },
+                    { value: t('portfolioStat2Value'), label: t('portfolioStat2Label') },
+                    { value: '7+', label: isAr ? 'تخصصات هندسية وبرمجية' : 'Engineering & Tech Disciplines' },
+                    { value: t('portfolioStat4Value'), label: t('portfolioStat4Label') },
+                  ].map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-2xl bg-slate-950/35 border border-white/15 p-4"
+                    >
+                      <div className="text-2xl font-black text-white mb-1">{item.value}</div>
+                      <div className="text-[11px] font-semibold text-gray-200 leading-snug">
+                        {item.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 pt-4 border-t border-white/15 flex flex-wrap gap-2 text-[11px] font-bold text-blue-100">
+                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">ASHRAE</span>
+                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">NFPA</span>
+                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">ELV &amp; Power</span>
+                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Next.js</span>
+                </div>
               </div>
             </div>
           </div>

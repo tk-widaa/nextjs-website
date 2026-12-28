@@ -442,16 +442,6 @@ export const DEFAULT_CONTACT_INFO: ContactInfoRecord[] = [
     is_visible: true,
     sort_order: 2,
   },
-  {
-    id: 'default-hours',
-    type: 'hours',
-    label_ar: 'ساعات العمل',
-    label_en: 'Working Hours',
-    value: 'السبت - الخميس: 8:00 صباحاً - 6:00 مساءً',
-    url: null,
-    is_visible: true,
-    sort_order: 3,
-  },
 ];
 
 export const DEFAULT_SERVICES: ServiceRecord[] = [
