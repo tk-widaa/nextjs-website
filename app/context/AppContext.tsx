@@ -215,9 +215,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const resetAccessibility = () => updateA11y(defaultA11y);
 
   const setLanguage = (lang: Language) => {
+    const root = document.documentElement;
+    root.classList.remove('lang-switching');
+    void root.offsetWidth;
+    root.classList.add('lang-switching');
     setLanguageState(lang);
     localStorage.setItem('site_lang', lang);
     applyLanguage(lang);
+    window.setTimeout(() => {
+      root.classList.remove('lang-switching');
+    }, 520);
   };
 
   const toggleLanguage = () => {
@@ -226,9 +233,40 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const setTheme = (nextTheme: Theme) => {
+    const root = document.documentElement;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+
+    if (typeof doc.startViewTransition === 'function') {
+      const btn = document.querySelector('[aria-label="Toggle theme"], [aria-label="Theme"]') as HTMLElement | null;
+      if (btn) {
+        const rect = btn.getBoundingClientRect();
+        root.style.setProperty('--theme-x', `${Math.round(rect.left + rect.width / 2)}px`);
+        root.style.setProperty('--theme-y', `${Math.round(rect.top + rect.height / 2)}px`);
+      } else {
+        root.style.setProperty('--theme-x', '50%');
+        root.style.setProperty('--theme-y', '0%');
+      }
+      root.classList.add('theme-ripple');
+      const transition = doc.startViewTransition(() => {
+        setThemeState(nextTheme);
+        localStorage.setItem('site_theme', nextTheme);
+        applyTheme(nextTheme);
+      });
+      transition.finished.finally(() => {
+        root.classList.remove('theme-ripple');
+      });
+      return;
+    }
+
+    root.classList.add('theme-switching');
     setThemeState(nextTheme);
     localStorage.setItem('site_theme', nextTheme);
     applyTheme(nextTheme);
+    window.setTimeout(() => {
+      root.classList.remove('theme-switching');
+    }, 480);
   };
 
   const toggleTheme = () => {

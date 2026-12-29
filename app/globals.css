@@ -227,6 +227,61 @@ html.reveal-ready .reveal.is-visible {
   animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Pro Dark/Light Mode Circular Reveal (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes themeRippleReveal {
+  from {
+    clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 0%));
+  }
+  to {
+    clip-path: circle(150% at var(--theme-x, 50%) var(--theme-y, 0%));
+  }
+}
+
+html.theme-ripple::view-transition-new(root) {
+  animation: themeRippleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Fallback Smooth Dark/Light Mode Switch Animation */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 0.35s ease,
+    stroke 0.35s ease !important;
+}
+
+/* Pro Arabic/English Language Switch Animation (Scale + Directional Blur-Fade) */
+@keyframes langSwitchPro {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: none;
+  }
+}
+
+html.lang-switching body {
+  animation: langSwitchPro 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Accessibility: Reduce Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
