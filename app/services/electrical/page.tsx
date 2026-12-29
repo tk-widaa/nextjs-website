@@ -36,8 +36,8 @@ const electricalData: ServicePageData = {
       },
       images: [
         {
-          src: '/images/electrical/building-electrical.svg',
-          alt: { ar: 'تصميم الأنظمة الكهربائية للمباني', en: 'Building Electrical Systems Design' },
+          src: '/images/electrical/building-electrical.jpg',
+          alt: { ar: 'مهندس يفحص لوحة تأمينات الكهرباء للمباني', en: 'Engineer inspecting building electrical protection panel' },
         },
       ],
       reverse: false,
@@ -53,8 +53,8 @@ const electricalData: ServicePageData = {
       },
       images: [
         {
-          src: '/images/electrical/elv-engineer.jpg',
-          alt: { ar: 'مهندس يفحص لوحة تامينات الكهرباء وأنظمة التيار الخفيف', en: 'Engineer inspecting electrical protection panel and ELV systems' },
+          src: '/images/electrical/elv-systems.jpg',
+          alt: { ar: 'وحدة إنارة معلقة وأنظمة سقفية وتيار خفيف', en: 'Pendant lighting and ELV ceiling systems' },
         },
       ],
       reverse: true,
@@ -71,7 +71,7 @@ const electricalData: ServicePageData = {
       images: [
         {
           src: '/images/electrical/industrial-electrical.jpg',
-          alt: { ar: 'تصميم الأنظمة الكهربائية الصناعية', en: 'Industrial Electrical Design' },
+          alt: { ar: 'لوحات وأسلاك كهربائية صناعية منظمة', en: 'Organized industrial electrical panels and wiring' },
         },
       ],
       reverse: false,
@@ -88,7 +88,7 @@ const electricalData: ServicePageData = {
       images: [
         {
           src: '/images/electrical/renewable-energy.jpg',
-          alt: { ar: 'تصميم أنظمة الطاقة البديلة والمتجددة', en: 'Alternative & Renewable Energy Systems' },
+          alt: { ar: 'توربينة رياح لتوليد الكهرباء والطاقة المتجددة', en: 'Wind turbine for renewable energy generation' },
         },
       ],
       reverse: true,
@@ -105,7 +105,7 @@ const electricalData: ServicePageData = {
       images: [
         {
           src: '/images/electrical/electrical-studies.jpg',
-          alt: { ar: 'دراسات وتحليل الأنظمة الكهربائية', en: 'Electrical Engineering Studies' },
+          alt: { ar: 'مخطط ودوائر إلكترونية لدراسات وتحليل الأنظمة الكهربائية', en: 'Schematic blueprint and circuit boards for electrical engineering studies' },
         },
       ],
       reverse: false,
