@@ -469,18 +469,18 @@ export default function Home() {
           {/* Full Background Image */}
           <div className="relative flex-grow flex items-center px-5 sm:px-6 md:px-10 py-8 md:py-10">
             <div className="absolute inset-0 z-0 overflow-hidden">
-              {/* Mobile Hero Background: Night image in Light Mode */}
+              {/* Mobile Hero Background: Day image in Light Mode */}
               <Image
-                src="/hero-mobile-night.jpg"
+                src="/hero-mobile-day.jpg"
                 alt={t('brandName')}
                 fill
                 className="object-cover object-top block dark:hidden md:hidden"
                 sizes="100vw"
                 priority
               />
-              {/* Mobile Hero Background: Day image in Dark Mode */}
+              {/* Mobile Hero Background: Night image in Dark Mode */}
               <Image
-                src="/hero-mobile-day.jpg"
+                src="/hero-mobile-night.jpg"
                 alt={t('brandName')}
                 fill
                 className="object-cover object-top hidden dark:block md:hidden"
@@ -530,9 +530,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Floating Dark Navy Stats Ribbon (Visible right above the fold on mobile & desktop) */}
-          <div id="portfolio" className="relative z-20 bg-[#081d42]/95 backdrop-blur-md border-t border-white/15">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-3.5 md:py-5 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 md:divide-x md:rtl:divide-x-reverse md:divide-white/15">
+          {/* Stats Ribbon (Adapts cleanly between Light and Dark Mode) */}
+          <div id="portfolio" className="relative z-20 bg-white/90 dark:bg-[#081d42]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-white/15 transition-colors duration-200">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-3.5 md:py-5 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 md:divide-x md:rtl:divide-x-reverse md:divide-slate-200/90 dark:md:divide-white/15">
               {[
                 { val: t('portfolioStat1Value'), label: t('portfolioStat1Label') },
                 { val: t('portfolioStat2Value'), label: t('portfolioStat2Label') },
@@ -540,8 +540,8 @@ export default function Home() {
                 { val: t('portfolioStat4Value'), label: t('portfolioStat4Label') },
               ].map((stat, idx) => (
                 <div key={idx} className="text-center px-2">
-                  <div className="text-xl sm:text-2xl md:text-3xl font-black text-white mb-0.5">{stat.val}</div>
-                  <div className="text-[11px] md:text-xs font-semibold text-blue-200/90">{stat.label}</div>
+                  <div className="text-xl sm:text-2xl md:text-3xl font-black text-[#071a38] dark:text-white mb-0.5">{stat.val}</div>
+                  <div className="text-[11px] md:text-xs font-semibold text-slate-600 dark:text-blue-200/90">{stat.label}</div>
                 </div>
               ))}
             </div>
