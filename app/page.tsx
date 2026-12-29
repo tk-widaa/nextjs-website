@@ -170,7 +170,7 @@ export default function Home() {
   const heroBgSrc = settings.hero_image_url || '/paper.webp';
 
   return (
-    <div className="w-full bg-background text-foreground font-sans relative selection:bg-primary/20 transition-colors duration-200">
+    <div className="w-full bg-transparent text-foreground font-sans relative selection:bg-primary/20 transition-colors duration-200">
       {/* Keyboard Accessibility Skip Link */}
       <a
         href="#main-content"
@@ -549,7 +549,7 @@ export default function Home() {
         </section>
 
         {/* Dynamic Services Section */}
-        <section id="services" className="py-16 md:py-24 bg-slate-50/75 dark:bg-slate-950/75 backdrop-blur-[2px] border-y border-slate-200/70 dark:border-slate-800/80 px-5 sm:px-6 md:px-10">
+        <section id="services" className="py-16 md:py-24 bg-slate-50/40 dark:bg-slate-950/45 border-y border-slate-200/70 dark:border-slate-800/80 px-5 sm:px-6 md:px-10">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-14 md:mb-16">
               <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold mb-4 tracking-wide">

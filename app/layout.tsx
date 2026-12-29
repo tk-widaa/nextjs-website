@@ -104,7 +104,7 @@ export default function RootLayout({
 
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning className={`${cairo.variable}`}>
-      <body className="min-h-screen flex flex-col font-sans bg-background text-foreground antialiased transition-colors duration-200">
+      <body className="min-h-screen flex flex-col font-sans bg-transparent text-foreground antialiased transition-colors duration-200">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

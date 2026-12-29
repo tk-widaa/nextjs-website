@@ -46,7 +46,7 @@ export default function ServiceDetailView({
   }, [isAr, data.docTitle.ar, data.docTitle.en]);
 
   return (
-    <div className="w-full bg-background text-foreground font-sans min-h-screen flex flex-col transition-colors duration-200">
+    <div className="w-full bg-transparent text-foreground font-sans min-h-screen flex flex-col transition-colors duration-200">
       <ServiceNav />
 
       <main id="main-content" className="flex-grow">
@@ -69,8 +69,8 @@ export default function ServiceDetailView({
           <section
             key={idx}
             className={`border-b border-slate-200/70 dark:border-slate-800/80 ${feature.reverse
-                ? 'bg-slate-50/75 dark:bg-slate-950/65 backdrop-blur-[2px]'
-                : 'bg-white/60 dark:bg-slate-900/45 backdrop-blur-[2px]'
+                ? 'bg-slate-50/40 dark:bg-slate-950/45'
+                : 'bg-white/35 dark:bg-slate-900/30'
               }`}
           >
             <div
