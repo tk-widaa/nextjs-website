@@ -536,36 +536,36 @@ export default function Home() {
         </section>
 
         {/* About Section */}
-        <section id="about" className="py-16 md:py-24 px-6 md:px-10 max-w-7xl mx-auto text-center">
-          <h2 className="text-xs md:text-sm font-bold text-primary mb-2 uppercase tracking-widest">
+        <section id="about" className="py-16 md:py-24 px-5 sm:px-6 md:px-10 max-w-5xl mx-auto text-center">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold mb-4 tracking-wide">
             {t('aboutTag')}
-          </h2>
-          <h3 className="text-2xl md:text-4xl font-bold mb-6 text-gray-900 dark:text-white">
+          </span>
+          <h3 className="text-3xl md:text-4xl font-black mb-6 text-slate-900 dark:text-white tracking-tight leading-tight">
             {t('aboutHeading')}
           </h3>
-          <p className="text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-8">
             {t('aboutDescription')}
           </p>
         </section>
 
         {/* Dynamic Services Section */}
-        <section id="services" className="py-16 md:py-24 bg-gray-50 dark:bg-slate-950 border-y border-gray-100 dark:border-slate-800 px-6 md:px-10">
+        <section id="services" className="py-16 md:py-24 bg-slate-50/75 dark:bg-slate-950/75 backdrop-blur-[2px] border-y border-slate-200/70 dark:border-slate-800/80 px-5 sm:px-6 md:px-10">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-xs md:text-sm font-bold text-primary mb-2 uppercase tracking-widest">
+            <div className="text-center mb-14 md:mb-16">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold mb-4 tracking-wide">
                 {t('servicesTag')}
-              </h2>
-              <h3 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white">
+              </span>
+              <h3 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
                 {t('servicesHeading')}
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {services.map((srv) => (
                 <Link
                   key={srv.id}
                   href={srv.href || '/#contact'}
-                  className="relative overflow-hidden bg-gradient-to-br from-white via-white to-blue-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/25 p-8 card-hover shadow-soft border border-gray-200/80 dark:border-slate-800 flex flex-col group block"
+                  className="relative overflow-hidden bg-gradient-to-br from-white via-white to-blue-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/30 p-7 md:p-8 rounded-2xl card-hover shadow-soft border border-slate-200/85 dark:border-slate-800 flex flex-col group block"
                 >
                   <div className="absolute -bottom-8 -end-8 w-44 h-44 bg-blue-500/10 dark:bg-blue-400/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all pointer-events-none" />
                   <div className="absolute -bottom-5 -end-5 w-40 h-40 text-primary/10 dark:text-primary/15 group-hover:text-primary/25 group-hover:scale-110 transition-all duration-500 pointer-events-none select-none">
@@ -573,19 +573,19 @@ export default function Home() {
                   </div>
 
                   <div className="relative z-10 flex flex-col h-full">
-                    <div className="w-12 h-12 bg-blue-50 dark:bg-blue-950/60 text-primary rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform overflow-hidden">
+                    <div className="w-12 h-12 bg-blue-50 dark:bg-blue-950/70 text-primary rounded-xl border border-blue-100/80 dark:border-blue-900/50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform overflow-hidden shadow-xs">
                       <ServiceIcon iconKey={srv.icon_key} />
                     </div>
-                    <div className="border-primary rtl:border-r-4 rtl:pr-3.5 ltr:border-l-4 ltr:pl-3.5 mb-4">
-                      <h4 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">
+                    <div className="border-primary rtl:border-r-4 rtl:pr-3.5 ltr:border-l-4 ltr:pl-3.5 mb-5">
+                      <h4 className="text-xl font-bold mb-2 text-slate-900 dark:text-white leading-snug">
                         {isAr ? srv.title_ar : srv.title_en || srv.title_ar}
                       </h4>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                      <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
                         {isAr ? srv.description_ar : srv.description_en || srv.description_ar}
                       </p>
                     </div>
-                    <div className="mt-auto pt-4 flex rtl:justify-end ltr:justify-start">
-                      <span className="text-xs font-bold text-primary bg-primary/10 dark:bg-primary/20 px-3 py-1 rounded-full group-hover:bg-primary group-hover:text-white transition-all">
+                    <div className="mt-auto pt-3 flex rtl:justify-end ltr:justify-start">
+                      <span className="text-xs font-bold text-primary bg-primary/10 dark:bg-primary/20 px-3.5 py-1.5 rounded-full group-hover:bg-primary group-hover:text-white transition-all">
                         {t('clickToBrowse')}
                       </span>
                     </div>
@@ -597,20 +597,20 @@ export default function Home() {
         </section>
 
         {/* Dynamic Engineering Tools Section */}
-        <section id="tools" className="py-16 md:py-24 px-6 md:px-10 max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-xs md:text-sm font-bold text-primary mb-2 uppercase tracking-widest">
+        <section id="tools" className="py-16 md:py-24 px-5 sm:px-6 md:px-10 max-w-7xl mx-auto">
+          <div className="text-center mb-14 md:mb-16">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold mb-4 tracking-wide">
               {t('toolsTag')}
-            </h2>
-            <h3 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white">
+            </span>
+            <h3 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
               {t('toolsHeading')}
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 mt-3 text-sm md:text-base">
+            <p className="text-slate-600 dark:text-slate-400 mt-3.5 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
               {t('toolsSubtitle')}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {tools.map((tool) => {
               const title = isAr ? tool.title_ar : tool.title_en || tool.title_ar;
               const desc = isAr ? tool.description_ar : tool.description_en || tool.description_ar;
@@ -625,12 +625,12 @@ export default function Home() {
               return (
                 <div
                   key={tool.id}
-                  className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-2xl p-8 shadow-soft"
+                  className="bg-white/95 dark:bg-slate-900/95 border border-slate-200/85 dark:border-slate-800 rounded-2xl p-7 md:p-8 shadow-soft"
                 >
-                  <h4 className="text-xl md:text-2xl font-bold mb-2 text-gray-900 dark:text-white">
+                  <h4 className="text-xl md:text-2xl font-bold mb-2 text-slate-900 dark:text-white tracking-tight">
                     {title}
                   </h4>
-                  <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400 mb-6">
+                  <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
                     {desc}
                   </p>
 
@@ -648,7 +648,7 @@ export default function Home() {
                       <div>
                         <label
                           htmlFor={`tool-input-${tool.id}`}
-                          className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1"
+                          className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                         >
                           {inputLabel}
                         </label>
@@ -663,7 +663,7 @@ export default function Home() {
                             if (hasError) setToolErrors((prev) => ({ ...prev, [tool.id]: false }));
                           }}
                           placeholder={placeholder}
-                          className="w-full border border-gray-300 dark:border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:outline-none bg-white dark:bg-slate-800 text-gray-900 dark:text-white"
+                          className="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:outline-none bg-slate-50/70 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder:text-slate-400"
                         />
                       </div>
                       <button
@@ -683,13 +683,13 @@ export default function Home() {
                       )}
 
                       {currentResult !== undefined && currentResult !== null && (
-                        <div className="mt-5 p-5 bg-blue-50/60 dark:bg-blue-950/40 text-primary rounded-xl border border-primary/20 text-center animate-fade-in">
-                          <p className="text-sm mb-2 text-gray-700 dark:text-gray-300">{resLabel}</p>
+                        <div className="mt-5 p-5 bg-blue-50/70 dark:bg-blue-950/40 text-primary rounded-xl border border-primary/20 text-center animate-fade-in">
+                          <p className="text-sm mb-2 text-slate-700 dark:text-slate-300">{resLabel}</p>
                           <div className="text-3xl font-black">
                             {currentResult}
                             <span className="text-base mx-2 font-bold">{unitLabel}</span>
                           </div>
-                          <p className="text-xs mt-3 text-gray-500 dark:text-gray-400">
+                          <p className="text-xs mt-3 text-slate-500 dark:text-slate-400">
                             {t('calcNote')}
                           </p>
                         </div>
@@ -703,16 +703,16 @@ export default function Home() {
         </section>
 
         {/* Dynamic Contact Section */}
-        <section id="contact" className="py-20 bg-slate-900 dark:bg-black text-white px-6 md:px-10 border-t border-slate-800">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+        <section id="contact" className="py-18 md:py-24 bg-[#071a38] dark:bg-[#050c1b] text-white px-5 sm:px-6 md:px-10 border-t border-white/10">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
             <div>
-              <span className="text-xs md:text-sm font-bold text-blue-400 uppercase tracking-widest block mb-2">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-bold tracking-wide mb-4">
                 {t('contactTag')}
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-5 tracking-tight leading-tight">
                 {t('contactHeading')}
               </h2>
-              <p className="text-gray-300 text-base md:text-lg mb-8 leading-relaxed">
+              <p className="text-blue-100/85 text-base md:text-lg mb-8 leading-relaxed max-w-xl">
                 {t('contactDesc')}
               </p>
 
@@ -793,8 +793,8 @@ export default function Home() {
             </div>
 
             {/* Contact Form */}
-            <div className="bg-white/10 dark:bg-white/5 p-8 rounded-2xl backdrop-blur-md border border-white/15">
-              <h3 className="text-xl md:text-2xl font-bold mb-6 text-white">{t('orderFormTitle')}</h3>
+            <div className="bg-white/8 dark:bg-white/5 p-7 md:p-8 rounded-2xl backdrop-blur-md border border-white/15 shadow-2xl">
+              <h3 className="text-xl md:text-2xl font-bold mb-6 text-white tracking-tight">{t('orderFormTitle')}</h3>
               <form onSubmit={handleSubmitOrder} noValidate className="flex flex-col gap-4 text-gray-800">
                 <input
                   type="text"

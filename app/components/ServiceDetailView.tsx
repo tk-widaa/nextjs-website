@@ -50,33 +50,38 @@ export default function ServiceDetailView({
       <ServiceNav />
 
       <main id="main-content" className="flex-grow">
-        <header className="bg-blue-50/50 dark:bg-slate-900 py-16 px-6 text-center border-b border-gray-100 dark:border-slate-800">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-4">
-            {isAr ? data.badge.ar : data.badge.en}
-          </span>
-          <h1 className="text-3xl md:text-5xl font-black mb-4 text-gray-900 dark:text-white">
-            {isAr ? data.headerTitle.ar : data.headerTitle.en}
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            {isAr ? data.headerSubtitle.ar : data.headerSubtitle.en}
-          </p>
+        <header className="relative bg-[#071a38] text-white py-16 md:py-20 px-5 sm:px-6 md:px-10 text-center border-b border-white/10 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a2554]/60 via-transparent to-[#071a38]/80 pointer-events-none" />
+          <div className="relative z-10 max-w-4xl mx-auto">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sky-200 text-xs font-bold mb-5 shadow-sm">
+              {isAr ? data.badge.ar : data.badge.en}
+            </span>
+            <h1 className="text-3xl md:text-5xl font-black mb-5 text-white tracking-tight leading-tight">
+              {isAr ? data.headerTitle.ar : data.headerTitle.en}
+            </h1>
+            <p className="text-base md:text-xl text-blue-100/85 max-w-2xl mx-auto leading-relaxed">
+              {isAr ? data.headerSubtitle.ar : data.headerSubtitle.en}
+            </p>
+          </div>
         </header>
 
         {data.features.map((feature, idx) => (
           <section
             key={idx}
-            className={`border-b border-gray-100 dark:border-slate-800 ${feature.reverse ? 'bg-gray-50/50 dark:bg-slate-950/40' : ''
+            className={`border-b border-slate-200/70 dark:border-slate-800/80 ${feature.reverse
+                ? 'bg-slate-50/75 dark:bg-slate-950/65 backdrop-blur-[2px]'
+                : 'bg-white/60 dark:bg-slate-900/45 backdrop-blur-[2px]'
               }`}
           >
             <div
               className={`flex flex-col ${feature.reverse ? 'md:flex-row-reverse' : 'md:flex-row'
-                } gap-10 items-center py-20 px-6 max-w-7xl mx-auto`}
+                } gap-10 md:gap-12 items-center py-16 md:py-20 px-5 sm:px-6 md:px-10 max-w-7xl mx-auto`}
             >
               <div className={feature.images.length > 0 ? 'w-full md:w-1/2' : 'w-full max-w-3xl mx-auto'}>
-                <h2 className="text-2xl md:text-3xl font-bold mb-6 rtl:border-r-4 rtl:pr-4 ltr:border-l-4 ltr:pl-4 border-primary text-gray-900 dark:text-white">
+                <h2 className="text-2xl md:text-3xl font-black mb-5 rtl:border-r-4 rtl:pr-4 ltr:border-l-4 ltr:pl-4 border-primary text-slate-900 dark:text-white tracking-tight leading-snug">
                   {isAr ? feature.title.ar : feature.title.en}
                 </h2>
-                <p className="text-base md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed">
+                <p className="text-base md:text-lg text-slate-700 dark:text-slate-300 leading-8">
                   {isAr ? feature.description.ar : feature.description.en}
                 </p>
                 {feature.points && feature.points.length > 0 && (
@@ -151,7 +156,7 @@ export default function ServiceDetailView({
           </section>
         ))}
 
-        <div className="text-center py-20 bg-white dark:bg-slate-900 px-6">
+        <div className="text-center py-18 md:py-20 bg-white/85 dark:bg-slate-900/80 backdrop-blur-[2px] border-t border-slate-200/70 dark:border-slate-800 px-6">
           <Link
             href="/#contact"
             className="btn-primary text-lg md:text-xl px-10 py-4 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all inline-block"
