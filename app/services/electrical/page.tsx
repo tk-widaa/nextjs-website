@@ -36,8 +36,13 @@ const electricalData: ServicePageData = {
       },
       images: [
         {
+<<<<<<< HEAD
           src: '/images/electrical/building-electrical.jpg',
           alt: { ar: 'مهندس يفحص لوحة تأمينات الكهرباء للمباني', en: 'Engineer inspecting building electrical protection panel' },
+=======
+          src: '/images/electrical/123.jpg',
+          alt: { ar: 'تصميم الأنظمة الكهربائية للمباني', en: 'Building Electrical Systems Design' },
+>>>>>>> 03476141caec3d7e640c30e21c43f1ab2a638eff
         },
       ],
       reverse: false,
