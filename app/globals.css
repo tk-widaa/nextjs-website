@@ -295,6 +295,104 @@ html.lang-switching-en body {
   animation: langSlideFromLeft 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Animated PWA Splash Screen */
+.splash-grid {
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes splashSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes splashSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes splashAuraPulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes splashLogoPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashTextUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashProgressFill {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.splash-ring-slow {
+  animation: splashSpin 18s linear infinite;
+}
+
+.splash-ring-reverse {
+  animation: splashSpinReverse 9s linear infinite;
+}
+
+.splash-aura {
+  animation: splashAuraPulse 2.4s ease-in-out infinite;
+}
+
+.splash-logo-pop {
+  animation: splashLogoPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-text-up {
+  animation: splashTextUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.splash-progress {
+  animation: splashProgressFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
 /* Accessibility: Reduce Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
