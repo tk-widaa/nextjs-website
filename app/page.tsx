@@ -68,8 +68,11 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     if (typeof window !== 'undefined' && window.matchMedia('(display-mode: standalone)').matches) {
-      setIsInstalled(true);
+      queueMicrotask(() => {
+        if (!cancelled) setIsInstalled(true);
+      });
     }
 
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -86,6 +89,7 @@ export default function Home() {
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
     return () => {
+      cancelled = true;
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
@@ -465,12 +469,21 @@ export default function Home() {
           {/* Full Background Image */}
           <div className="relative flex-grow flex items-center px-5 sm:px-6 md:px-10 py-8 md:py-10">
             <div className="absolute inset-0 z-0 overflow-hidden">
-              {/* Mobile-only Hero Background */}
+              {/* Mobile Hero Background: Night image in Light Mode */}
               <Image
-                src="/hero-mobile.jpg"
+                src="/hero-mobile-night.jpg"
                 alt={t('brandName')}
                 fill
-                className="object-cover object-top md:hidden"
+                className="object-cover object-top block dark:hidden md:hidden"
+                sizes="100vw"
+                priority
+              />
+              {/* Mobile Hero Background: Day image in Dark Mode */}
+              <Image
+                src="/hero-mobile-day.jpg"
+                alt={t('brandName')}
+                fill
+                className="object-cover object-top hidden dark:block md:hidden"
                 sizes="100vw"
                 priority
               />

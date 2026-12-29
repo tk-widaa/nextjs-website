@@ -169,38 +169,42 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
+    let cancelled = false;
+
     const savedTheme = localStorage.getItem('site_theme') as Theme | null;
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-      setThemeState(savedTheme);
-      applyTheme(savedTheme);
-    } else {
-      setThemeState('light');
-      applyTheme('light');
-    }
+    const initialTheme: Theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+    applyTheme(initialTheme);
 
     const savedLang = localStorage.getItem('site_lang') as Language | null;
-    if (savedLang === 'en' || savedLang === 'ar') {
-      setLanguageState(savedLang);
-      applyLanguage(savedLang);
-    } else {
-      applyLanguage('ar');
-    }
+    const initialLang: Language = savedLang === 'en' || savedLang === 'ar' ? savedLang : 'ar';
+    applyLanguage(initialLang);
 
+    let initialA11y = defaultA11y;
     const savedA11yRaw = localStorage.getItem('site_a11y');
     if (savedA11yRaw) {
       try {
         const parsed = JSON.parse(savedA11yRaw) as Partial<AccessibilitySettings>;
-        const merged: AccessibilitySettings = {
+        initialA11y = {
           highContrast: Boolean(parsed.highContrast),
           largeText: Boolean(parsed.largeText),
           reducedMotion: Boolean(parsed.reducedMotion),
         };
-        setA11y(merged);
-        applyAccessibility(merged);
       } catch {
-        applyAccessibility(defaultA11y);
+        initialA11y = defaultA11y;
       }
     }
+    applyAccessibility(initialA11y);
+
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setThemeState(initialTheme);
+      setLanguageState(initialLang);
+      setA11y(initialA11y);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const updateA11y = (next: AccessibilitySettings) => {
@@ -216,15 +220,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const setLanguage = (lang: Language) => {
     const root = document.documentElement;
-    root.classList.remove('lang-switching');
+    const animClass = lang === 'ar' ? 'lang-switching-ar' : 'lang-switching-en';
+    root.classList.remove('lang-switching-ar', 'lang-switching-en');
     void root.offsetWidth;
-    root.classList.add('lang-switching');
+    root.classList.add(animClass);
     setLanguageState(lang);
     localStorage.setItem('site_lang', lang);
     applyLanguage(lang);
     window.setTimeout(() => {
-      root.classList.remove('lang-switching');
-    }, 520);
+      root.classList.remove('lang-switching-ar', 'lang-switching-en');
+    }, 450);
   };
 
   const toggleLanguage = () => {
@@ -239,23 +244,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
 
     if (typeof doc.startViewTransition === 'function') {
-      const btn = document.querySelector('[aria-label="Toggle theme"], [aria-label="Theme"]') as HTMLElement | null;
-      if (btn) {
-        const rect = btn.getBoundingClientRect();
-        root.style.setProperty('--theme-x', `${Math.round(rect.left + rect.width / 2)}px`);
-        root.style.setProperty('--theme-y', `${Math.round(rect.top + rect.height / 2)}px`);
-      } else {
-        root.style.setProperty('--theme-x', '50%');
-        root.style.setProperty('--theme-y', '0%');
-      }
-      root.classList.add('theme-ripple');
+      root.classList.add('theme-sweep');
       const transition = doc.startViewTransition(() => {
         setThemeState(nextTheme);
         localStorage.setItem('site_theme', nextTheme);
         applyTheme(nextTheme);
       });
       transition.finished.finally(() => {
-        root.classList.remove('theme-ripple');
+        root.classList.remove('theme-sweep');
       });
       return;
     }
@@ -266,7 +262,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     applyTheme(nextTheme);
     window.setTimeout(() => {
       root.classList.remove('theme-switching');
-    }, 480);
+    }, 450);
   };
 
   const toggleTheme = () => {

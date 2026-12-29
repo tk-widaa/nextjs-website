@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { useApp } from '../context/AppContext';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -56,10 +57,12 @@ export default function InstallAppBanner() {
       className="fixed bottom-4 start-4 end-4 md:start-6 md:end-auto md:max-w-sm z-50 bg-white dark:bg-slate-900 border border-primary/30 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-3 animate-fade-in"
     >
       <div className="flex items-center gap-3">
-        <img
+        <Image
           src="/icon-192.png"
           alt="miyar"
-          className="w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-700 shrink-0"
+          width={40}
+          height={40}
+          className="w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-700 shrink-0 object-cover"
         />
         <div>
           <p className="text-xs font-black text-gray-900 dark:text-white">
