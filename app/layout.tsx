@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "./context/AppContext";
@@ -17,6 +17,10 @@ const cairo = Cairo({
   - تضمن ظهور شعار مؤسسة معيار (miyar) الرسمي بحجم ووضوح مثالي عند إرسال الرابط في واتساب وتطبيقات المحادثة.
   - تظهر عنوان الموقع والتعريف المختصر بأنشطة وخدمات المؤسسة.
 */
+export const viewport: Viewport = {
+  themeColor: "#051024",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -69,6 +73,16 @@ export const metadata: Metadata = {
     description:
       "مؤسسة معيار (miyar) - خبراء في تقديم الحلول الهندسية والبرمجية المتكاملة: تصميم أنظمة المباني (MEP)، خطوط الإنتاج، وتطوير وتصميم مواقع الويب.",
     images: ["/og-image.jpg"],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "MIYAR",
+    statusBarStyle: "black-translucent",
+    startupImage: [
+      {
+        url: "/splash-screen.png",
+      },
+    ],
   },
   icons: {
     icon: [
