@@ -36,7 +36,7 @@ const electricalData: ServicePageData = {
       },
       images: [
         {
-          src: '/images/electrical/building-electrical.svg',
+          src: '/images/electrical/123.jpg',
           alt: { ar: 'تصميم الأنظمة الكهربائية للمباني', en: 'Building Electrical Systems Design' },
         },
       ],
